@@ -1,0 +1,49 @@
+Better Approach:
+   class Solution {
+    public int secondLargestElement(int[] nums) {
+        int max=Integer.MIN_VALUE;
+        for(int num:nums) {
+            if(num>max) {
+                max=num;
+            }
+        }
+        int smax=Integer.MIN_VALUE;
+        for(int num:nums) {
+            if(num>smax && num!=max) {
+                smax=num;
+            }
+        }
+        if(smax == Integer.MIN_VALUE) {
+            return -1;
+        }
+        return smax;
+    }
+}
+first calculate largest and consider the second largest when the num is greater than min value and the number should not be equal to largest and if there are no 
+second largest print -1 and if there are negative nums in array take second largest initially as Integer.MIN_VALUE if no negative you can take -1
+
+Optimal Solution:
+
+consider if a student used to top the class but when there is another student this year who topped this time so the top marks becomes the second top and the new 
+student becones largest this optimal solution follows the same first consider the largest now compare the next numberb if the num is greater than largest it bcms 
+largest and the presnet largest becomes second largest if both are same dont do anything just leave and move on
+
+class Solution {
+    public int secondLargestElement(int[] nums) {
+        int max=Integer.MIN_VALUE;
+        int smax=Integer.MIN_VALUE;
+        for(int num:nums) {
+            if(num>max) {
+                smax=max;
+                max=num;
+            }
+            else if(num>smax && num!=max) {
+                smax=num;
+            }
+        }
+        if(smax == Integer.MIN_VALUE) {
+            return -1;
+        }
+        return smax;
+    }
+}
