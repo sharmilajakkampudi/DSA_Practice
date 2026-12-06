@@ -1,0 +1,59 @@
+Brute Force:
+
+we need to rotate the array left by k places for [1,2,3,4,5,6,7] if k=1 the array be like [2,3,4,5,6,7,1] but if the k=7 the resultant array be like [1,2,3,4,5,6,7] this
+means after 7 rotations the array return to its original places if k=8 that means array is [2,3,4,5,6,7,1] i.e same like 7+1 this means no need to do 8 otations just do 1 
+rotation that is the roation is repeating at the multiples of 7 so take k places as k%n so that when there are 15 places to rotate you can do only one rotatuon bcz 15%7 is 
+1
+The brute forece approach is when one place onply rotation we stored the first element as temp if there are k=3 ie 3 places to shift then store 1st 3 elemts in temp i.e
+store k elemnts iin temp and shift the remaining elements that is starting forrm k and shift to the indexes in the form of nums of[i-k] supposes k=3 then from index 3 we 
+need to shiift to 0 th index i.e i-k and after shifting now place the temp in n-k places bcz last three elemts are remained bcz k=3 so 7-3 i.e 4 and temp we gave new index
+i.e j=0
+
+class Solution {
+    public void rotateArray(int[] nums, int k) {
+        int n=nums.length;
+        k=k%n;
+        int temp[]=new int[k];
+        for(int i=0;i<k;i++) {
+            temp[i]=nums[i];
+        }
+        for(int i=k;i<n;i++) {
+            nums[i-k]=nums[i];
+        }
+        int j=0;
+        for(int i=n-k;i<n;i++) {
+            nums[i]=temp[j];
+            j++;
+        }
+        System.out.println(nums);
+    }
+}
+Time complexity is O(n+d)
+Space complexity id O(n) because of the extra space caused by the temp
+
+Optimal Solution:
+consider k=3 places we have to shift first take first 3 places and reverse them and reverse the next half and now reverse the whole array we get the rotated array
+i.e reverse the array upto k-1 and from kth index to last reverse the array and reverse he whole array is the optimal approach 
+
+class Solution {
+    public void reverseArray(int[] nums,int left,int right) {
+        while(left<right) {
+            int temp=nums[left];
+            nums[left]=nums[right];
+            nums[right]=temp;
+            left++;
+            right--;
+        } 
+    }
+    public void rotateArray(int[] nums, int k) {
+        int n=nums.length;
+        k=k%n;
+        reverseArray(nums,0,k-1);
+        reverseArray(nums,k,n-1);
+        reverseArray(nums,0,n-1);
+        System.out.println(nums);
+    }
+}
+
+Time complexity:O(2N)
+Space complexity:O(1) even the time complexity is increased but the space complexity os big O of 1 bcz there is no extra stackk space
