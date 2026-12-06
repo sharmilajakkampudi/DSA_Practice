@@ -1,0 +1,23 @@
+Optimal Solution:
+Same as left here for example if k=2 we reverse last 2 and reverse remaining the remang the first elements and reverse the whole array order can be anything but logic
+is this
+
+class Solution {
+    public void reverseArray(int[] nums,int left,int right) {
+        while(left<right) {
+            int temp=nums[left];
+            nums[left]=nums[right];
+            nums[right]=temp;
+            left++;
+            right--;
+        }
+    }
+    public void rotate(int[] nums, int k) {
+        int n=nums.length;
+        k=k%n;
+        reverseArray(nums,0,n-k-1);
+        reverseArray(nums,n-k,n-1);
+        reverseArray(nums,0,n-1);
+        System.out.println(nums);
+    }
+}
