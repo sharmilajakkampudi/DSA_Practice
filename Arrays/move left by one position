@@ -1,0 +1,12 @@
+if we observe in this question what happening is that only the first element is shifted to lasted to last position and every other element are left shifted by one 
+position so store the first element in temporary variable and shift the remaining elements and at last after the loop add the temporary variable at last
+class Solution {
+    public void rotateArrayByOne(int[] nums) {
+        int temp=nums[0];
+        for(int i=1;i<nums.length;i++) {
+            nums[i-1]=nums[i];
+        } 
+        nums[nums.length-1]=temp;
+        System.out.println(nums);
+    }
+}
