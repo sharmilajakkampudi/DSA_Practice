@@ -1,0 +1,58 @@
+Brute force:
+
+The approach is first store all the non zero elements in a list we use list instead of array because we dont know how wmany non zero elements so we need a dynamic size a
+array that is array list and now store this elemenst of the list in the array upto the array list size and from the index of arry list size store the remaining elements of 
+the array with zeros this way zeros are moved to the end
+
+class Solution {
+    public void moveZeroes(int[] nums) {
+        int n=nums.length;
+        List<Integer> temp=new ArrayList<>();
+        for(int i=0;i<n;i++) {
+            if(nums[i]!=0) {
+                temp.add(nums[i]);
+            }
+        }
+        for(int i=0;i<temp.size();i++) {
+            nums[i]=temp.get(i);
+        }
+        for(int i=temp.size();i<n;i++) {
+            nums[i]=0;
+        }
+    }
+}
+Time complexity:O(2n)
+space complexity:O(array list size) extra because of array list
+
+Optimal Approach:
+
+To solve this problem we are Considering two pointer approach, without storing it in a list or arry we can swap the elemets in the elements itself for example
+[1,0,2,3,2,0,0,4,5,1] consider this example first we have to identify the first zero element and assign j to this varialble the a=next element to i variable compare that
+ith  elmemts is a non zero if it is a non zero swap both the i and j elements and increament both j and i if the element is a zero dont swap and and dont increament j
+point until the next i element is 0 and swapped but irrespective of the element i is always increament so at last the zeroes are moved to the end
+
+class Solution {
+    public void moveZeroes(int[] nums) {
+        int n=nums.length;
+        int j=-1;
+        for(int i=0;i<n;i++) {
+            if(nums[i]==0) {
+                j=i;
+                break;
+            }
+        }
+        if(j==-1) return; 
+        for(int i=j+1;i<n;i++) {
+            if(nums[i]!=0) {
+                int temp=nums[i];
+                nums[i]=nums[j];
+                nums[j]=temp;
+                j++;
+            }
+        }
+        System.out.println(nums);
+    }
+}
+
+Time complexity:O(n)
+Space complexity:O(1) bcz no extra space is taken
