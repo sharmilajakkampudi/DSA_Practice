@@ -1,0 +1,64 @@
+Brute Force:
+we take a tree se beacuse union means we have to add both arrays are add but not add duplictes and they should be in order so we use trwee set which doesnt allow 
+duplicates and store the elements in order again convert the unique set into array to return the answer
+
+class Solution {
+    public int[] unionArray(int[] nums1, int[] nums2) {
+        Set<Integer> Set=new TreeSet<>();
+        for(int i=0;i<nums1.length;i++) {
+            Set.add(nums1[i]);
+        }
+        for(int i=0;i<nums2.length;i++) {
+            Set.add(nums2[i]);
+        }
+        int[] result=new int[Set.size()];
+        int i=0;
+        for(int num:Set) {
+            result[i++]=num;
+        }
+        return result;
+    }
+}
+Optimal Solution:
+
+to solve this worst case of complexity we use two pointer approach that is give i to the num1 array and j to the num2 array first we have to check if i th element is 
+less than jth index array element if it is less check if the union arraylist  is empty or containing that same elemnt if it is not containg the same element add it 
+in the array list and increament the variable if not end the loop and check the second array with same conditions and if one array is completed example array 1 is 
+completed and one element is remainimng in the second array the we add the remaing element in the union array list
+
+import java.util.ArrayList;
+class Solution {
+    public static ArrayList<Integer> findUnion(int a[], int b[]) {
+        ArrayList<Integer> union=new ArrayList<>();
+        int i=0;
+        int j=0;
+        int n1=a.length;
+        int n2=b.length;
+        while(i<n1 && j<n2) {
+            if(a[i]<=b[j]) {
+                if(union.isEmpty() || union.get(union.size()-1)!=a[i]) {
+                    union.add(a[i]);
+                }
+                i++;
+            } else {
+                if(union.isEmpty() || union.get(union.size()-1)!=b[j]) {
+                    union.add(b[j]);
+                }
+                j++;
+            }
+        }
+        while(i<n1) {
+            if(union.isEmpty()||union.get(union.size()-1)!=a[i]) {
+                union.add(a[i]);
+            }
+            i++;
+        }
+        while(j<n2) {
+            if(union.isEmpty() || union.get(union.size()-1)!=b[j]) {
+                union.add(b[j]);
+            }
+            j++;
+        }
+        return union;
+    }
+}
