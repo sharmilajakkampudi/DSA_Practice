@@ -1,0 +1,41 @@
+Brute Force:
+whenever there is unique word in the question then the thing that comes into mind is set which is a data structure that doesnot allow duplicates 
+so use set and store the unique elements we need to return no. of unique elements so again update these unique elements and count the index 
+
+import java.util.*;
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        Set<Integer> set=new LinkedHashSet<>();
+        for(int num:nums) {
+            set.add(num);
+        }
+        int index=0;
+        for(int uNum:set) {
+            nums[index]=uNum;
+            index++;
+        }
+        return index;
+    }
+}
+
+Optimal Solution:
+for optimal solution we use two pointer approach .The Two Pointer technique is a DSA technique where we use two variables (pointers) to track positions in an array 
+or string.
+
+These pointers usually move through the array to solve a problem efficiently.
+generally consider instead of tranversing all we need to keep two pointer i,j intialise i with 0 and tranverse j in the array place unique elements side by side that 
+and calculate the index and return the index+1 to identify unique elements
+
+import java.util.*;
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        int i=0;
+        for(int j=1;j<nums.length;j++) {
+            if(nums[i]!=nums[j]) {
+                nums[i+1]=nums[j];
+                i++;
+            }
+        }
+        return i+1;
+    }
+}
