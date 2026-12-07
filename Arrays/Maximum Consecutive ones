@@ -1,0 +1,28 @@
+we go to direct optimal approach bcz it os the most straight forward than the brute and better approach
+
+Optimal Approach:
+
+
+Consecutive means maximum continous number of 1's present in the array 
+we take two varibles count and maximum for example take [1,1,0,1,1,1,0,1,1] first we start traversing through the array we increase the count and max if the array 
+element is 1 and update max value if count is greater than max . if the element is 0 after the consecutive the chain breaks so make count 0 and again start there are 3
+ones so the count increases to 3 so the maximum is updated from 2 to 3 now theres another 0 so the count bcms 0 and again 2 ones count is 0 and the max remains 3 bcz 
+two is less than 3 
+
+class Solution {
+    public int findMaxConsecutiveOnes(int[] nums) {
+        int n=nums.length;
+        int count=0;
+        int max=0;
+        for(int i=0;i<n;i++){
+            if(nums[i]==1) {
+                count++;
+                max=Math.max(max,count);
+            }
+            else {
+                count=0;
+            }
+        }
+        return max;
+    }
+}
