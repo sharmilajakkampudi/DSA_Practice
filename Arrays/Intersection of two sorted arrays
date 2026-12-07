@@ -1,0 +1,72 @@
+Brute force:
+
+Intersection means elements which are common in both the array for example n1[]=[1,2,2,3,3,4,5,6] n2[]=[2,3,3,5,6,6,7] the resultant intersection is
+res[]=[2,3,3,5,6] duplicates are allowed in the result because both 3's are presnent in the both arrays but even there are 2 twos's in the first array it doesnot 
+reflected in the resultant array bcz the first 2 is reserved for first 2 in second array but there is no another 2 in second array for second 2 in the first array 
+so to check this we need to maintain a visited array and that array elements should all be zero if the element is taken it should be changed to 1 which represnts that 
+partucular element is already used and cannot usd by others and we traverse the array and check if there are same elemnts in both arrays
+
+
+class Solution {
+    public int[] intersectionArray(int[] nums1, int[] nums2) {
+        int n1=nums1.length;
+        int n2=nums2.length;
+        int vis[]=new int[n2];
+        ArrayList<Integer> ans=new ArrayList<>();
+        for(int i=0;i<vis.length;i++) {
+            vis[i]=0;
+        }
+        for(int i=0;i<n1;i++) {
+            for(int j=0;j<n2;j++) {
+                if(nums1[i]==nums2[j] && vis[j]==0) {
+                    ans.add(nums2[j]);
+                    vis[j]=1;
+                    break;
+                }
+                if(nums1[i]<nums2[j]) {
+                    break;
+                }
+            }
+        }
+        int[] res=new int[ans.size()];
+        for(int i=0;i<ans.size();i++) {
+            res[i]=ans.get(i);
+        }
+        return res;
+    }
+}
+
+Optimal Solution:
+
+To solve this we can use two pointer approach use i variabke for 1st array and j variable for 2nd array first check if the element in 1st array is less than 2nd 
+array then there is no chance of that element occuring in 2nd array so we increament i else the 2nd array element is less than 1st array element there is a 
+chance of the occurence of element in second array so increament array else if both are same then we got a pair so add them in the list and increament both i and j 
+to find next pair
+
+class Solution {
+    public int[] intersectionArray(int[] nums1, int[] nums2) {
+        int n1=nums1.length;
+        int n2=nums2.length;
+        ArrayList<Integer> ans=new ArrayList<>();
+        int i=0;
+        int j=0;
+        while(i<n1 && j<n2) {
+            if(nums1[i]<nums2[j]) {
+                i++;
+            }
+            else if(nums2[j]<nums1[i]) {
+                j++;
+            }
+            else {
+                ans.add(nums2[j]);
+                i++;
+                j++;
+            }
+        }
+        int res[]=new int[ans.size()];
+        for(int k=0;k<ans.size();k++) {
+            res[k]=ans.get(k);
+        }
+        return res;
+    }
+}
