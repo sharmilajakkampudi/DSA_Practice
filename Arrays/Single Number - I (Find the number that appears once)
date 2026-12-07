@@ -1,0 +1,39 @@
+Better Approach:
+we have to check if the count is 1 by traversing for example [1,2,2,4,3,1,4] first we take a outer loop and again inner loop to traverse and check how many times 
+1 appear and increase count and again comes out of the loop after traversing and check the count is 2 or 1 if its 1 it returns that particular element 
+if not the loop continues
+
+class Solution {
+    public int singleNumber(int[] nums) {
+        int n=nums.length;
+        for(int i=0;i<n;i++) {
+            int count=0;
+            int num=nums[i];
+            for(int j=0;j<n;j++) {
+                if(nums[j]==num) {
+                    count++;
+                }
+            }
+            if(count==1) {
+                return num;
+            }
+        }
+        return -1;
+    }
+}
+
+Optimal Solution:
+
+Optimal Solution is to xor all the array elements to get the element which appears once
+
+class Solution {
+    public int singleNumber(int[] nums) {
+        int n=nums.length;
+        int xor=0;
+        for(int i=0;i<n;i++) {
+            xor=xor^nums[i];
+        }
+        return xor;
+    }
+}
+
