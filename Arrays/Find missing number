@@ -1,0 +1,95 @@
+Brute Force:
+
+The program checks every possible number one by one. For each number, it searches the entire array. The first number that is not present in the array is returned 
+as the missing number.
+1.The outer for loop takes each possible number from 0 to n as the target.
+2.For each target, found is initially set to false.
+3.The enhanced for loop traverses the array and compares each element with the current target.
+4.If the target is found, found becomes true, and break stops the inner loop.
+5.The outer loop then moves to the next target and repeats the process.
+6.If the inner loop finishes without finding the target, found remains false.
+7.The condition if (!found) becomes true, so the method returns that target as the missing number.
+
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n=nums.length;
+        for(int target=0;target<=n;target++) {
+            boolean found=false;
+            for(int num:nums) {
+                if(num==target) {
+                    found=true;
+                    break;
+                }
+            }
+            if(!found) {
+                return target;
+            }
+        }
+        return -1;
+    }
+}
+
+Better Approach:
+
+For Better approach we use hashing we just add all the array elements in the hashSet and traverse the numbers from 0 to n if it inclusive and check if the target 
+is present in the set if not return tthat number 
+
+import java.util.*;
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n = nums.length;
+        HashSet<Integer> set = new HashSet<>();
+        for (int num : nums) {
+            set.add(num);
+        }
+        for (int target = 0; target <= n; target++) {
+            if (!set.contains(target)) {
+                return target;
+            }
+        }
+        return -1;
+    }
+}
+
+Optimal Approach:
+
+There are to solve in optimal approch that iss one using calculating sum and another sing bit manipulation i.e XOR
+
+using sum:
+
+the sum used to calucate n natural numbers is ((n+1)*(n))/2 and calulate the total of the  elements present in the array and differnce those sums the result is 
+the missing number
+
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n=nums.length;
+        int s1=((n+1)*(n))/2;
+        int s2=0;
+        for(int i=0;i<n;i++) {
+            s2=s2+nums[i];
+        }
+        int diff=s1-s2;
+        return diff;
+    }
+}
+
+using xor:
+
+xor will cancel out the same number so we first xor the number from 0 to n and we xor the array elements Every number that exists in both will appear twice, 
+and XOR cancels those duplicates. Only the missing number remains.
+for example take array is [0,1,2,3,4] but the numbers are 0,1,2,3,4,5 so we xor 0^1^2^3^4^0^1^2^3^4^5 so the duplocates cancel out the remaining number is 5 ,5 
+is the answer
+
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n=nums.length;
+        int xor=0;
+        for(int i=0;i<=n;i++) {
+            xor=xor^i;
+        }
+        for(int i=0;i<n;i++) {
+            xor=xor^nums[i];
+        }
+        return xor;
+    }
+}
