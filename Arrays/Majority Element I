@@ -1,0 +1,78 @@
+Brute force :
+
+Traverse the array and count 
+
+class Solution {
+    public int majorityElement(int[] nums) {
+        int n=nums.length;
+        for(int i=0;i<n;i++) {
+            int count=1;
+            for(int j=i+1;j<n;j++) {
+                if(nums[i]==nums[j]) {
+                    count++;
+                }
+            }
+            if(count> n/2) {
+                return nums[i];
+            }
+        }
+        return -1;
+    }
+}
+Time Complexiety:O(n^2)
+Space Complexiety:O(1)
+
+Better Approach:
+Better approach is to apply hashing store the numbera and count in a map if the count is gretater n/2 then return the number 
+fiirst if the element does not exist in the mapp add the num and count if it presnet in the element update the count
+
+class Solution {
+    public int majorityElement(int[] nums) {
+        int n=nums.length;
+        HashMap<Integer,Integer> map=new HashMap<>();
+        for(int num:nums) {
+            int count=map.getOrDefault(num,0)+1;
+            if(count>n/2) {
+                return num;
+            }
+            map.put(num,count);
+        }
+        return -1;
+    }
+}
+
+
+****) The getOrDefault() method is used with the Map interface in Java.
+
+1)It returns the value associated with a given key. If the key does not exist in the map, it returns a default value that you provide. 
+                   Syntax:           map.getOrDefault(key, defaultValue);
+
+Optimal Approach :
+
+For optimal approach we use moore's voting algorithm 
+thiis uses two variables count and element
+We traverse the array:
+1. If count == 0, choose the current element as the candidate.
+2. If the current element equals the candidate, increase count.
+3. Otherwise, decrease count.
+
+class Solution {
+    public int majorityElement(int[] nums) {
+        int n=nums.length;
+        int count=0;
+        int element=nums[0];
+        for(int i=0;i<n;i++) {
+            if(count==0) {
+                count=1;
+                element=nums[i];
+            }
+            else if(nums[i]==element) {
+                count++;
+            }
+            else {
+                count--;
+            }
+        }
+        return element;
+    }
+}
