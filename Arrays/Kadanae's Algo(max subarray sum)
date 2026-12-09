@@ -1,0 +1,62 @@
+Bruute Force:
+
+generate all the subbarray and calcualate sum
+
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int n=nums.length;
+        int max=Integer.MIN_VALUE;
+        for(int i=0;i<n;i++) {
+            for(int j=i;j<n;j++) {
+                int sum=0;
+                for(int k=i;k<=j;k++) {
+                    sum+=nums[k];
+                    max=Math.max(max,sum);
+                }
+            }
+        }
+        return max;
+    }
+}
+
+Better Approach:
+Instaed of O(n^3) we can optimise themm 
+
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int n=nums.length;
+        int max=Integer.MIN_VALUE;
+        for(int i=0;i<n;i++) {
+            int sum=0;
+            for(int j=i;j<n;j++) {
+                sum+=nums[j];
+                max=Math.max(max,sum);
+            }
+        }
+        return max;
+    }
+}
+
+Optimal Approach:
+
+For optimal approach we use kadane's algo for example [-2,-3,4,-1,-2,1,5,-3] first take the first subarray that is -2 so sum is -2 and max is -2 but when move to next 
+-3-2=-5 its becoming -5 but if we do not add the max will be -3 instead of -5 . -3 is greater than -5 so we leave it behind  so we initialise sum again to 0
+when sum is less than 0 because when a number is evaluated iwth negative number the value decreases more
+
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int n=nums.length;
+        int max=Integer.MIN_VALUE;
+        int sum=0;
+        for(int i=0;i<n;i++) {
+            sum+=nums[i];
+            if(sum>max) {
+                max=sum;
+            }
+            if(sum<0) {
+                sum=0;
+            }
+        }
+        return max;
+    }
+}
