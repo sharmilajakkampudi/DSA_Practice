@@ -1,0 +1,54 @@
+Q1) here the neg and positive elemnts are of same length that is length of array is N the positive elements are N/2 and negative elements are N/2
+Brute force:
+
+The question contains same length of positive and negative elements so our approach is to first place all the positives in one list amd all the negatives in another 
+list and if the first element is positive place element by element positive same goes with neg if the first element is negative 
+
+class Solution {
+    public int[] rearrangeArray(int[] nums) {
+        int n=nums.length;
+        ArrayList<Integer> pos=new ArrayList<>();
+        ArrayList<Integer> neg=new ArrayList<>();
+        for(int i=0;i<n;i++) {
+            if(nums[i]>0) {
+                pos.add(nums[i]);
+            }
+            else {
+                neg.add(nums[i]);
+            }
+        }
+        for(int i=0;i<n;i+=2) {
+            nums[i]=pos.get(i/2);
+        }
+        for(int i=1;i<n;i+=2) {
+            nums[i]=neg.get(i/2);
+        }
+        return nums;
+    }
+}
+
+Here for pos and  neg i/2 is taken bcz if for positive loist the indices are 0,2,4 but in array list the indices are 0,1,2 so we divide i/2
+
+
+Optimal Approach:
+Take it in a single loop and without extra list and all 
+
+class Solution {
+    public int[] rearrangeArray(int[] nums) {
+        int n=nums.length;
+        int ans[]=new int[n];
+        int pos=0;
+        int neg=1;
+        for(int num:nums) {
+            if(num<0) {
+                ans[neg]=num;
+                neg+=2;
+            }
+            else {
+                ans[pos]=num;
+                pos+=2;
+            }
+        }
+        return ans;
+    }
+}
