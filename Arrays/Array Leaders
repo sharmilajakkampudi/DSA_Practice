@@ -1,0 +1,46 @@
+Brute  approach:
+
+First the question is abput the elemnt is leader if its succesive elements are less than the presnet element and return all the leaders in an array list
+So run a loop for the present number and run another loop from i+1 to find max element if the element is less than arr[i] so there are no less number and add
+arr[i] element on the list
+
+class Solution {
+    static ArrayList<Integer> leaders(int arr[]) {
+        int n=arr.length;
+        ArrayList<Integer> list=new ArrayList<>();
+        for(int i=0;i<n;i++) {
+            int max=Integer.MIN_VALUE;
+            for(int j=i+1;j<n;j++) {
+                max=Math.max(max,arr[j]);
+            }
+            if(arr[i]>=max) {
+                list.add(arr[i]);
+            }
+        }
+        return list;
+    }
+}
+
+
+Optimal Approach:
+The brute force approach goes to O(n^2) So optimal approach is to instead of search max element continously u can check the max while traversing the array from last to
+first element and we start from last most element bcz it is always greater bcz there is nthng right to it and As you move left, if arr[i] >= maxFromRight, it means
+arr[i] is greater than or equal and you get all the leaders list so now reverse the list bcz we ttraversed the array from last 
+
+class Solution {
+    static ArrayList<Integer> leaders(int arr[]) {
+        int n=arr.length;
+        ArrayList<Integer> list=new ArrayList<>();
+        int max=Integer.MIN_VALUE;
+        for(int i=n-1;i>=0;i--) {
+            if(arr[i]>=max) {
+                list.add(arr[i]);
+                max=arr[i];
+            }
+        }
+        Collections.reverse(list);
+        return list;
+    }
+}
+
+to everything to its right—so it is a leader. Update maxFromRight = arr[i] and add it to your list.
