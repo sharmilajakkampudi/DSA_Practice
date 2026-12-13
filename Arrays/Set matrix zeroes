@@ -1,0 +1,74 @@
+Brute force:
+
+The brute force is to traverse both the loops and if the matrix contains zero them make its rows and columns all zero but there is a problem here if we find zero
+and make its row and column zero and again those zeros its rows cols bcms zero which in the end all the matrices will become zeros tthat is worng
+so we create another matrix and copy all the matrix elements into that array and set the zeros in the original matrix by check the conditions of new array
+
+class Solution {
+    public void setZeroes(int[][] matrix) {
+        int n=matrix.length;
+        int m=matrix[0].length;
+        int orig[][]=new int[n][m];
+        for(int i=0;i<n;i++) {
+            for(int j=0;j<m;j++) {
+                orig[i][j]=matrix[i][j];
+            }
+        }
+        for(int i=0;i<n;i++) {
+            for(int j=0;j<m;j++) {
+                if(orig[i][j]==0) {
+                    for(int c=0;c<m;c++) {
+                        matrix[i][c]=0;
+                    }
+                    for(int r=0;r<n;r++) {
+                        matrix[r][j]=0;
+                    }
+                }
+            }
+        }
+        System.out.print(matrix);   
+        }
+}
+
+Better Approach:
+
+The above brute force approach is the worst approach to make it better we use better approach instead of traversing every row and column to detect and change 
+everything to zero we create a row array and column array so if we detect even a min number of zero mark the row and colum of that particular index 1 in the 
+row and column array and do it same for all
+after making the arrays 1 now iterate again and which row and column array is set to 1 that partcular indices of the original array is set to 0 
+
+Ex:[0 0 0 0]
+ 0  1  1 1 1
+ 0  1 0 0 1
+ 0  1 1 0 1
+ 0  1 1 1 1
+
+So for ex at matrix[1][1] is 0 so we set row 1 as 1 and col of 1 as 1 when second time iteration as they contain 1 they are changed to 0 in original matrix and 
+printed
+
+class Solution {
+    public void setZeroes(int[][] matrix) {
+        int n=matrix.length;
+        int m=matrix[0].length;
+        int row[]=new int[n];
+        int col[]=new int[m];
+        for(int i=0;i<n;i++) {
+            for(int j=0;j<m;j++) {
+                if(matrix[i][j]==0) {
+                    row[i]=1;
+                    col[j]=1;
+                }
+            }
+        }
+        for(int i=0;i<n;i++) {
+            for(int j=0;j<m;j++) {
+                if(row[i]==1 || col[j]==1) {
+                    matrix[i][j]=0;
+                }
+            }
+        }
+        System.out.print(matrix);
+    }
+}
+
+Optimal Approach:
