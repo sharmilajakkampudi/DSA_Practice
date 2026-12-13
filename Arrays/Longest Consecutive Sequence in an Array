@@ -1,0 +1,93 @@
+Brute Approach:
+
+the brute force approach is to assign the array element to a variable and check whether the increament of that number is present in the array using while loop
+this while contains the function of linear search if the increament is present in the linear search it returns true and the while loop runs and increses and updates 
+the number and count and we calculate longest length using max 
+
+ex :[100,4,200,1,3,2] for example x=1 and while loop goes to linear search and searches for 2 if its there in the array returns true else false if the response
+is true while loop runs and increaments x to 2 and update count to 2 now again while loops runs and goes to ls and checks for 3 same the process repeats
+
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int n=nums.length;
+        int max=1;
+        for(int i=0;i<n;i++) {
+            int x=nums[i];
+            int cnt=1;
+            while(linearSearch(nums,x+1)) {
+                x=x+1;
+                cnt++;
+            }
+            max=Math.max(cnt,max);
+        }
+        return max;
+    }
+    public boolean linearSearch(int[] nums,int num) {
+        for(int i=0;i<nums.length;i++) {
+            if(nums[i]==num) {
+                return true;
+            }
+        }
+        return false; 
+    }
+}
+
+Better Approach:
+First we have to sort the given arrays and we have to keep track of max count let it be 1 and current count is 1 and take lastSmall value as min integer value
+We track lastSmall to remember the previous unique number in our current consecutive streak as we move through the sorted array we have to find longest length
+if the present element -1 is equal to last small element then increase count and assignn presnt elemet to last small element to check next numbers present or not
+
+import java.util.*;
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int n=nums.length;
+        if(n==0) return 0;
+        int cnt=0;
+        int max=1;
+        int lastSmall=Integer.MIN_VALUE;
+        Arrays.sort(nums);
+        for(int i=0;i<n;i++) {
+            if(nums[i]-1==lastSmall) {
+                cnt++;
+                lastSmall=nums[i];
+            }
+            else if(nums[i]!=lastSmall) {
+                cnt=1;
+                lastSmall=nums[i];
+            }
+            max=Math.max(cnt,max);
+        }
+        return max; 
+    }
+}
+
+Optimal Approach:
+
+This approach we take a unorderd set that is hashset add all the array elements in the set now we iterate the set and check the presnt element-1 is 
+presnt in the set or not if the previous elemet is not there then it is the starting of a sequence so we stroe that as current number and update 
+count to 1 and while using while loop we claculate the length of its sequence using max if the previos element is there then it is some of the middle number
+in the sequence so we iterate the next elemet in set
+
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int n=nums.length;
+        int cnt=0;
+        int max=1;
+        HashSet<Integer> set=new HashSet<>();
+        for(int i=0;i<n;i++) {
+            set.add(nums[i]);
+        }
+        for(int num:set) {
+            if(!set.contains(num-1)) {
+                int curr=num;
+                cnt=1;
+                while(set.contains(curr+1)) {
+                    curr++;
+                    cnt++;
+                }
+            }
+            max=Math.max(max,cnt);
+        }
+        return max;
+    }
+}
