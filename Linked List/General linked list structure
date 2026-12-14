@@ -1,0 +1,45 @@
+Generally linked list is a data structure which consits both data and next point which stores the address of the next pointer to connect the linked list as they are 
+different types we use self data type that is node general structure look like 
+class Node {
+    int data;
+    Node next;
+    Node(int data) {
+        this.data=data;
+        this.next=null;
+    }
+}
+There is node consturctire in the strucuture it is autoomatically called whenever the object is initialised so the elements are stored Node stores the address
+
+Conversion of Array to linked list:
+
+class Node {
+    int data;
+    Node next;
+    Node(int data) {
+        this.data=data;
+        this.next=null;
+    }
+}
+class Main {
+    static Node Convert(int[] arr) {
+    Node head=new Node(arr[0]);
+    Node mover=head;
+    for(int i=0;i<arr.length;i++) {
+        Node temp=new Node(arr[i]);
+        mover.next=temp;
+        mover=temp;
+    }
+    return head;
+}
+    public static void main(String[] args) {
+        int[] arr={10,20,20,40,50};
+        Node head=Convert(arr);
+        System.out.println(head.data);
+    }
+}
+
+The `convert()` method is used to convert an array into a Linked List. First, `Node head = new Node(arr[0]);` creates the first node using the first element of the array, and `head` stores the reference to that node. Next, `Node mover = head;` creates another reference called `mover`, which initially points to the first node. We use `mover` to keep track of the last node in the Linked List.
+
+Then, a `for` loop starts from index 1 because the first element is already converted into a node. Inside the loop, `Node temp = new Node(arr[i]);` creates a new node for each remaining array element. The statement `mover.next = temp;` connects the current node to the newly created node. After connecting them, `mover = temp;` moves the mover reference to the newly created node so that the next node can be connected to it. This process continues until all array elements are converted into nodes and connected.
+
+Finally, `return head;` returns the reference to the first node of the Linked List. We return `head` instead of `mover` because mover keeps moving forward and eventually points to the last node, whereas head always points to the first node. Using head, we can access the entire Linked List by traversing from the beginning.
