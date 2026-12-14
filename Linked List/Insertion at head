@@ -1,0 +1,22 @@
+/*
+Definition of singly linked list:
+class ListNode{
+    public int data;
+    public ListNode next;
+    ListNode() { data = 0; next = null; }
+    ListNode(int x) { data = x; next = null; }
+    ListNode(int x, ListNode next) { data = x; this.next = next; }
+}
+*/
+
+class Solution {
+    public ListNode insertAtHead(ListNode head, int X) {
+        ListNode temp=new ListNode(X,head);
+        return temp;
+    }
+}
+Ex:7 to add at begining of 1 2 3
+here when obj is defined constructor is automatically called so we are giving the value to data so data=x and to its next we are adding head which means it is 
+7->head
+head chain:1->2->3
+So shortcut:7->1->2->3
