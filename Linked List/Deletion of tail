@@ -23,7 +23,7 @@ class Solution {
     }
 }
 
-We use temp.next.next because we need to stop at the second-last node, not the last node.
+We use temp.next.next because we need to stop before the last element, not at the last element.
 
 Consider this linked list:
 
@@ -33,3 +33,4 @@ Suppose temp is at node 30.
 - temp = 30
 - temp.next = 40
 - temp.next.next = null
+if not we will be making null as null when used temp.next!=null
