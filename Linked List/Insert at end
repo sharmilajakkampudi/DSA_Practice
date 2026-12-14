@@ -1,0 +1,32 @@
+/*
+Definition of singly linked list:
+class ListNode{
+    public int data;
+    public ListNode next;
+    ListNode() { data = 0; next = null; }
+    ListNode(int x) { data = x; next = null; }
+    ListNode(int x, ListNode next) { data = x; this.next = next; }
+}
+*/
+
+class Solution {
+    public ListNode insertAtTail(ListNode head, int X) {
+        if(head==null) {
+            return new ListNode(X);
+        }
+        ListNode t=head;
+        while(t.next!=null) {
+            t=t.next;
+        }
+        ListNode temp=new ListNode(X);
+        t.next=temp;
+        return head;
+    }
+}
+
+The main intuition behind this code is to reach the last node of the existing Linked List and attach a new node after it. First, we check whether the 
+Linked List is empty. If head == null, we simply create a new node containing X and return it because that node itself becomes the head. Otherwise, we create 
+a temporary reference t = head so that we can traverse the Linked List without changing the original head. Using the while loop, we move t forward until it 
+reaches the last node, whose next is null. Once we reach the last node, we create a new node containing X. Then, t.next = temp connects the last existing node 
+to the newly created node. Finally, we return head because it still points to the first node of the Linked List. In this way, we insert the new element at the
+end without losing the existing Linked List.
