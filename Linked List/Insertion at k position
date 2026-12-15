@@ -1,0 +1,41 @@
+/*
+Definition of singly linked list:
+class ListNode{
+    public int data;
+    public ListNode next;
+    ListNode() { data = 0; next = null; }
+    ListNode(int x) { data = x; next = null; }
+    ListNode(int x, ListNode next) { data = x; this.next = next; }
+}
+*/
+
+class Solution {
+    public ListNode insertAtKthPosition(ListNode head, int X, int K) {
+        if(K==1) {
+            return new ListNode(X,head);
+        }
+        ListNode temp=head;
+        ListNode newNode=new ListNode(X);
+        int cnt=0;
+        while(temp!=null) {
+            cnt++;
+            if(cnt==K-1) {
+                newNode.next=temp.next;
+                temp.next=newNode;
+            }
+            temp=temp.next;
+        }
+        return head;
+    }
+}
+
+we need to insert new node at k th position so store head in temp and cnt to know the position we need to check if cnt==k-1 bcz we need to insert the newnode after 
+k-1 that is at kth position first we need to preserve the list from k+1 positions so store temps next value in newnode next i.e newNode.next=temp.next; and after that 
+connect the first link to the newnode using temp.next=newNode; so by doing this we insert element at kth position
+
+C:
+The intuition behind inserting a node at the Kth position in a singly linked list is to reach the node at position K-1, because the new node must be inserted after 
+it. Once we reach that node, we first connect the new node to the next node of the current node using newNode.next = temp.next. This is important because 
+we must preserve the remaining linked list without losing its connection. Then, we connect the current node to the new node using temp.next = newNode. 
+This way, the new node gets inserted between the (K-1)th and 
+Kth nodes without breaking the linked list. If K is 1, we create a new node and make its next point to the original head, then return the new node as the updated head.
