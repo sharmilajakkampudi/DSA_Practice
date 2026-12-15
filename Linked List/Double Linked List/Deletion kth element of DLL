@@ -1,0 +1,82 @@
+To delete the Kth node from a doubly linked list, first we need to reach the Kth node. For this, we start from head and use cnt to count each node as we move forward. 
+Once cnt becomes equal to k, we use break to stop the traversal because we have found the node that needs to be deleted. After finding it, we store its previous node
+in Prev and its next node in Next. Now, deletion depends on the position of the node: if both Prev and Next are null, it means the list contains only one node, 
+so we return null. If Prev is null, the Kth node is the head, so we call deleteH(). If Next is null, it is the tail, so we call deleteT(). Otherwise, it is a middle 
+node, so we connect the previous node directly to the next node using Prev.next = Next and Next.prev = Prev. Finally, we disconnect the deleted node by setting its 
+next and prev to null.
+
+/*
+// Definition for a Node.
+class ListNode {
+    public int data;
+    public ListNode prev;
+    public ListNode next;
+    public ListNode();
+    public ListNode(int data);
+    public ListNode(int data, ListNode prev, ListNode next);
+};
+*/
+
+class Solution {
+    public ListNode deleteH(ListNode head) {
+        if(head==null || head.next==null) {
+            return null;
+        }
+        ListNode temp=head;
+        head=head.next;
+        temp.next=null;
+        head.prev=null;
+        return head;
+    }
+    public ListNode deleteT(ListNode head) {
+        if(head==null || head.next==null) {
+            return null;
+        }
+        ListNode tail=head;
+        while(tail.next!=null) {
+            tail=tail.next;
+        }
+        ListNode Prev=tail.prev;
+        Prev.next=null;
+        tail.prev=null;
+        return head;
+    }
+    public ListNode deleteKthElement(ListNode head, int k) {
+        if(head==null) {
+            return null;
+        }
+        ListNode temp=head;
+        int cnt=0;
+        while(temp!=null) {
+            cnt++;
+            if(cnt==k) {
+                break;
+            }
+            temp=temp.next;
+            }
+            ListNode Prev=temp.prev;
+            ListNode Next=temp.next;
+            if(Prev==null && Next==null) {
+                return null;
+            }
+            else if(Prev==null) {
+                return deleteH(head);
+            }
+            else if(Next==null) {
+                return deleteT(head);
+            }
+            else {
+                Prev.next=Next;
+                Next.prev=Prev;
+                temp.next=null;
+                temp.prev=null;
+            }
+        return head;
+    }
+}
+
+Why is break used?
+- It immediately terminates the loop.
+- It keeps temp pointing to the Kth node. (we need the temp to stay at the node we need to delete)
+- It prevents unnecessary traversal of the remaining nodes.
+Remember: break exits the loop immediately; it does not just skip the current iteration.
