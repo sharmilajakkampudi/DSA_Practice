@@ -1,0 +1,42 @@
+The intuition is to delete head so there are three cased we need to check
+1. if the list is empty
+2. if the list contains single element
+3. if the list contains multiple nodes
+
+* If the list is empty and contain single elements return null
+* If the list contains multiple nodes to remve head we need to transfer head to the next node and make head's next as null to break the link with next nodes and
+now change the new head's prev as null to ensure the deletion of head element to do this we need to store head in a temp variable bcz we should not affect head
+
+/*
+// Definition for a Node.
+class ListNode {
+    public int data;
+    public ListNode prev;
+    public ListNode next;
+    public ListNode();
+    public ListNode(int data);
+    public ListNode(int data, ListNode prev, ListNode next);
+};
+*/
+
+class Solution {
+    public ListNode deleteHead(ListNode head) {
+        if(head==null) {
+            return head;
+        }
+        if(head.next==null) {
+            return null;
+        }
+        ListNode temp=head;
+        head=head.next;
+        temp.next=null;
+        head.prev=null;
+        return head;
+    }
+}
+
+The intuition behind deleting the head of a Doubly Linked List is to remove the first node and make the second node the new head. First, we check whether the 
+list is empty or contains only one node. If the list is empty, we return `null`, and if it contains only one node, we return `null` because deleting that node 
+makes the list empty. Otherwise, we store the original head in a temporary pointer `temp` so that we don't lose access to the old head. Then, we move the head 
+to the second node using `head = head.next`. After updating the head, we set `temp.next = null` to remove the forward connection from the old head and 
+`head.prev = null` to remove the backward connection to the old head. Finally, we return the updated head of the Doubly Linked List.
