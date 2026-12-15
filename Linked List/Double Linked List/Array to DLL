@@ -1,0 +1,37 @@
+A double linked contains two pointers and a data so first we need to create head node and store arr[0] element so directly it will call constructor head data is arr[0]
+and its pointers are initialised as null now create a duplicate of head and name it is as Prev we use it to store previous node in the current node for doubly linked list
+now run a loop to connvert remaining elements from 1 to n and create another temp variable which stores remaining elements store address of Prev in prev pointer and store 
+null in the next address and connect it to the next node and move prev for continous 
+
+/* class Node {
+    int data;
+    Node next;
+    Node prev;
+
+    Node(int d) {
+        data = d;
+        next = null;
+        prev = null;
+    }
+} */
+
+class Solution {
+    public Node createDLL(int arr[]) {
+        Node head=new Node(arr[0]);
+        Node Prev=head;
+        for(int i=1;i<arr.length;i++) {
+            Node temp=new Node(arr[i]);
+            temp.prev=Prev;
+            Prev.next=temp;
+            Prev=Prev.next;
+        }
+        return head;
+    }
+}
+
+The intuition behind converting an array into a Doubly Linked List is to traverse the array and create a new node for each element. First, we create the head 
+node using the first element of the array and initialize a pointer `Prev` to point to the head. Then, we traverse the remaining array elements from index 1 to 
+the last index and create a new node using `Node temp = new Node(arr[i])`. For every new node, we connect its `prev` pointer to the previous node using 
+`temp.prev = Prev` and connect the previous node's `next` pointer to the newly created node using `Prev.next = temp`. Finally, we update `Prev` to point to
+the newly created node using `Prev = Prev.next`, so it becomes the previous node for the next iteration. We repeat this process until all array elements are 
+converted into nodes and finally return `head`, which represents the beginning of the Doubly Linked List.
