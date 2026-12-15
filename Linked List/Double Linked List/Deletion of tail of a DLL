@@ -1,0 +1,47 @@
+Tail is the last node of the linked list to remove tail of linked list we need to check 3 edge cases
+1. if the list is empty
+2. if the list contains single element
+3. if the list contains multiple nodes
+
+* * If the list is empty and contain single elements return null
+* if the list contains multiple nodes them first create a temp variable to move the head from starting to end to find the tail that is temp=head to find tail use 
+condition while temp.next!=null we get the tail 
+to remopve tail first we need to make its previous node's next as null to break the link and make the tails previous as null and the tail node is now with no connection
+java garbage collector will delete it and return node
+
+/*
+// Definition for a Node.
+class ListNode {
+    public int data;
+    public ListNode prev;
+    public ListNode next;
+    public ListNode();
+    public ListNode(int data);
+    public ListNode(int data, ListNode prev, ListNode next);
+};
+*/
+
+class Solution {
+    public ListNode deleteTail(ListNode head) {
+        ListNode temp=head;
+        if(head==null) {
+            return null;
+        }
+        if(head.next==null) {
+            return null;
+        }
+        while(temp.next!=null) {
+            temp=temp.next;
+        }
+        ListNode Prev=temp.prev;
+        Prev.next=null;
+        temp.prev=null;
+        return head;
+    }
+}
+
+The intuition behind deleting the tail of a Doubly Linked List is to reach the last node and remove it from the list by disconnecting its previous node. 
+First, we check whether the list is empty or contains only one node. If the list is empty, we return null, and if it contains only one node, we return null 
+because deleting the only node makes the list empty. Otherwise, we traverse the list using temp until we reach the last node, where temp.next == null. Since 
+it is a Doubly Linked List, we can directly access the previous node of the tail using temp.prev. We store it in Prev, then set Prev.next = null to make the 
+previous node the new tail and temp.prev = null to disconnect the old tail. Finally, we return the original head.
