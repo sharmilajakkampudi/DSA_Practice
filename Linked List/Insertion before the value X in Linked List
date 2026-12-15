@@ -1,0 +1,32 @@
+/*
+Definition of singly linked list:
+class ListNode{
+    public int data;
+    public ListNode next;
+    ListNode() { data = 0; next = null; }
+    ListNode(int x) { data = x; next = null; }
+    ListNode(int x, ListNode next) { data = x; this.next = next; }
+}
+*/
+
+class Solution {
+    public ListNode insertBeforeX(ListNode head, int X, int val) {
+        if(X==head.data) {
+            return new ListNode(val,head);
+        }
+        ListNode temp=head;
+        ListNode newNode=new ListNode(val);
+        while(temp.next!=null) {
+            if(temp.next.data==X) {
+                newNode.next=temp.next;
+                temp.next=newNode;
+                break;
+            }
+            temp=temp.next;
+        }
+        return head;
+    }
+}
+
+Same as the prvious but we use the value instead of position so we check temp.next.data=X not temp.data=X bcz we need to insert value before X and same while cheking
+loop
