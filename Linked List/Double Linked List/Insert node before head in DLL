@@ -1,0 +1,33 @@
+the intution is check the edge case if the list is empty return newNode 
+To insert node before create new temp variable and store head and change the prev value to newnode and change newnode's next as temp to connect with the list and make 
+the newnode as the head to make it the first node to satify the question criteria
+
+/*
+// Definition for a Node.
+class ListNode {
+    public int data;
+    public ListNode prev;
+    public ListNode next;
+    public ListNode();
+    public ListNode(int data);
+    public ListNode(int data, ListNode prev, ListNode next);
+};
+*/
+
+class Solution {
+    public ListNode insertBeforeHead(ListNode head, int data) {
+        ListNode newNode=new ListNode(data);
+        if(head==null) {
+            return newNode;
+        }
+        ListNode temp=head;
+        temp.prev=newNode;
+        newNode.next=temp;
+        head=newNode;
+        return head;
+    }
+}
+
+To insert a new node before the head, first create a new node containing the given data. If the list is empty, the new node itself becomes the head. Otherwise, 
+make the new node the previous node of the current head using temp.prev = newNode. Then connect the new node to the old head using newNode.next = temp. Finally, 
+update head to point to the new node.
