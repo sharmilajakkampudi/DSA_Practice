@@ -1,0 +1,48 @@
+There are three edge cases we need to check 
+1.if the list is empty
+2.if the list conatins single element
+3.if list contains multiple nodes
+
+* if the list is empty we need to print newnode
+* if the list contains one node to its next connect the new node
+
+
+* if the list contain multiple nodes take a temp variabke and store head in it to find the tail of a 
+linked list to find the last element or tail we need to check the loop while(temp.next!=null) after the loop
+ends it points to the last element
+now to the tail's next connect newnode and change the next and prev s values of tail and newnode to connect
+to each other
+
+/* Structure of doubly linked list node
+class Node {
+    int data;
+    Node next;
+    Node prev;
+    Node(int x) {
+        data = x;
+        next = null;
+        prev = null;
+    }
+}
+*/
+class Solution {
+    public Node insertInTail(Node head, int data) {
+        if(head==null) {
+            return new Node(data);
+        }
+        if(head.next==null) {
+            Node newNode=new Node(data);
+            head.next=newNode;
+            newNode.prev=head;
+            return head;
+        }
+        Node temp=head;
+        while(temp.next!=null) {
+            temp=temp.next;
+        }
+        Node newNode=new Node(data);
+        temp.next=newNode;
+        newNode.prev=temp;
+        return head;
+    }
+}
