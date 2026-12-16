@@ -1,0 +1,45 @@
+/*
+// Definition for a Node.
+class ListNode {
+    public int data;
+    public ListNode prev;
+    public ListNode next;
+    public ListNode();
+    public ListNode(int data);
+    public ListNode(int data, ListNode prev, ListNode next);
+};
+*/
+
+class Solution {
+    public ListNode insertBeforeTail(ListNode head, int X) {
+        if(head==null) {
+            return new ListNode(X);
+        }
+        if(head.next==null) {
+            ListNode newNode=new ListNode(X);
+            ListNode temp=head;
+            temp.prev=newNode;
+            newNode.next=head;
+            head=head.prev;
+            return head;
+        }
+        ListNode tail=head;
+        ListNode newNode=new ListNode(X);
+        while(tail.next!=null) {
+            tail=tail.next;
+        }
+        ListNode beforeTail=tail.prev;
+        beforeTail.next=newNode; 
+        newNode.prev=beforeTail;
+        newNode.next=tail;
+        tail.prev=newNode;
+        return head;
+    }
+}
+
+To insert a new node before the tail of a doubly linked list, we need to place the new node between the second-last node and the last node.
+
+Since it is a doubly linked list, every node contains two pointers:
+- prev – points to the previous node.
+- next – points to the next node.
+We first create a new node with the given data. Then we reach the tail node using head. We connect the new node between the tail and its previous node by updating four links
