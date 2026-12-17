@@ -1,0 +1,53 @@
+/*
+Definition of singly linked list:
+class ListNode{
+    public int data;
+    public ListNode next;
+    ListNode() { data = 0; next = null; }
+    ListNode(int x) { data = x; next = null; }
+    ListNode(int x, ListNode next) { data = x; this.next = next; }
+}
+*/
+
+class Solution {
+    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+        ListNode dummy=new ListNode(-1);
+        ListNode curr=dummy;
+        int sum=0;
+        int carry=0;
+        ListNode temp1=l1;
+        ListNode temp2=l2;
+        while(temp1!=null || temp2!=null|| carry!=0) {
+            sum=carry;
+            if(temp1!=null) {
+                sum+=temp1.data;
+            }
+            if(temp2!=null) {
+                sum+=temp2.data;
+            }
+            ListNode newNode=new ListNode(sum%10);
+            carry=sum/10;
+            curr.next=newNode;
+            curr=curr.next;
+            if(temp1!=null) {
+                temp1=temp1.next;
+            }
+            if(temp2!=null) {
+                temp2=temp2.next;
+            }
+        }
+        return dummy.next;
+    }
+}
+
+Intuition:
+Intuition – Add Two Numbers Using Dummy Node Approach
+The idea is to traverse both linked lists simultaneously and add their corresponding node values along with the carry from the previous addition. We use two 
+temporary pointers, temp1 and temp2, to traverse the given linked lists. At every iteration, we calculate the sum of the current node values and the carry, 
+if available. We then use sum % 10 to get the digit that needs to be stored in the result linked list and sum / 10 to calculate the carry for the next addition. 
+We create a new node with the calculated digit and attach it to the result list. We continue this process until both linked lists are completely traversed and 
+there is no remaining carry.
+Why do we use a Dummy Node?
+A dummy node is a temporary starting node used to simplify the construction of the resultant linked list. We initially create a dummy node with a value of -1 and
+make curr point to it. Whenever we create a new node, we attach it using curr.next and move curr forward. This avoids writing separate conditions for inserting 
+the first node and the remaining nodes. Once the addition is complete, we return dummy.next because the dummy node itself is not part of the actual answer.
