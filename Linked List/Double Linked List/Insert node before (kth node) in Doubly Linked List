@@ -1,0 +1,58 @@
+/*
+// Definition for a Node.
+class ListNode {
+    public int data;
+    public ListNode prev;
+    public ListNode next;
+    public ListNode();
+    public ListNode(int data);
+    public ListNode(int data, ListNode prev, ListNode next);
+};
+*/
+
+class Solution {
+    public ListNode insertBeforeKthPosition(ListNode head, int X, int K) {
+        if(head==null) {
+            if(K==1) {
+                return new ListNode(X);
+        }
+        else {
+            return null;
+        }
+    }
+    if(K==1) {
+        ListNode newNode=new ListNode(X);
+        newNode.next=head;
+        head.prev=newNode;
+        head=head.prev;
+        return head;
+    }
+    ListNode temp=head;
+    int cnt=0;
+    while(temp!=null) {
+        cnt++;
+        if(cnt==K-1) {
+            ListNode newNode=new ListNode(X);
+            newNode.next=temp.next;
+            if(temp.next!=null) {
+                temp.next.prev=newNode;
+            }
+            temp.next=newNode;
+            newNode.prev=temp;
+            break;
+        }
+        temp=temp.next;
+    }
+    return head;
+    }
+}
+
+Intuition:
+
+The idea is to traverse the doubly linked list until we reach the node just before the Kth position. Since we need to insert a new node before the Kth node,
+we stop at the (K-1)th node. We then create a new node with the given value X and insert it between the current node and its next node. To do this, we first 
+connect the new node's next pointer to the current node's next node(bcz if not the next link of the list will be gone) and its prev pointer to the current node. 
+Then, we update the current node's next pointer to
+the new node and update the next node's prev pointer to the new node, if the next node exists. This maintains both forward and backward connections of the doubly 
+linked list. If K == 1, we insert the new node before the head and return the new node as the new head. If the list is empty, we create a new node only when
+K == 1; otherwise, we return null.
