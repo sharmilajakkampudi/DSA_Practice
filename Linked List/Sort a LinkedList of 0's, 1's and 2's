@@ -1,0 +1,143 @@
+Brute force:
+
+First take a temp node to not to affect the head and to traverse the linked linked list and create three variable initialised to 0 i.e is cnt0,cnt1,cnt2 and we use it to 
+count no.of 0,1,2's present in the list while first traversing we update the counts
+now again intialise the head to temp and run another loop till end and check if the count 0 >0 if it is then change the data of the list from any value to 0
+repeat theis cnt bcms zero which means all zeros are sorted
+same goes with cnt1,cnt2 check until they ncm zeros if the count bcms zero that means all the 0,1,2's are sorted
+
+
+/*
+Definition of singly linked list:
+class ListNode{
+    public int data;
+    public ListNode next;
+    ListNode() { data = 0; next = null; }
+    ListNode(int x) { data = x; next = null; }
+    ListNode(int x, ListNode next) { data = x; this.next = next; }
+}
+*/
+
+class Solution {
+    public ListNode sortList(ListNode head) {
+        ListNode temp=head;
+        int cnt0=0;
+        int cnt1=0;
+        int cnt2=0;
+        while(temp!=null) {
+            if(temp.data==0) {
+                cnt0++;
+            }
+            else if(temp.data==1) {
+                cnt1++;
+            }
+            else {
+                cnt2++;
+            }
+            temp=temp.next;
+        }
+        temp=head;
+        while(temp!=null) {
+            if(cnt0>0) {
+                temp.data=0;
+                cnt0--;
+            }
+            else if(cnt1>0) {
+                temp.data=1;
+                cnt1--;
+            }
+            else {
+                temp.data=2;
+                cnt2--;
+            }
+            temp=temp.next;
+        }
+        return head;
+    }
+}
+time:O(2N)
+space:O(1)
+
+Optimal approach:
+
+The optimal approach is to bring 2traversal into a single traversal by changing the links first take temporary variable temp to traverse without tampering the 
+original head and take 3 dummy nodes for 3 different list to sort 0,1,2's zeroHead,oneHead,twoHead and intitlase its value to -1 and crreate a temp variables
+for each linked list pointing the dummynide of its linked list that is zero,one two wrt to its dummy nodes of diifernet linked lists
+now traverse and check if the first elemet is 0 if its 0 dont create a newnode just link the one.next as temp and move one (remeber we are not creating new 
+node just we link the value to temp) 
+same goes with oone and two if data is one/two one/two.next=temp and one=one.next and two=two.next and the loop ends 
+no we have to link the 3 different linked list with each other
+1) we have to check does 1 linked list exists to connect 0 with 1 if not connect 0 with 2 
+that is if oneHead.next!=null if the one exists this loop is executed that zero.next=oneHead.next else zero.next=twoHead.next
+2) if 0 is not there 1 is connected to 2 that is using one.next(lastNode)=twoHead.next(first element of 2 linked list)
+the last of twos there is nothing so always store null
+3) now we need to print the total sorted list that is check if the element exists if zeroHead.next!=null print return zeroHead.next
+   0's are not there so we need to check whether one is there or not to print the list check if oneHead.next!=null if true then return oneHead.next
+0's and 1's are not there so we need to check whether two is there or not to print the list check if twoHead.next!=null if true then return twoHead.next
+
+/*
+Definition of singly linked list:
+class ListNode{
+    public int data;
+    public ListNode next;
+    ListNode() { data = 0; next = null; }
+    ListNode(int x) { data = x; next = null; }
+    ListNode(int x, ListNode next) { data = x; this.next = next; }
+}
+*/
+
+class Solution {
+    public ListNode sortList(ListNode head) {
+        ListNode temp=head;
+        ListNode zeroHead=new ListNode(-1);
+        ListNode oneHead=new ListNode(-1);
+        ListNode twoHead=new ListNode(-1);
+        ListNode zero=zeroHead;
+        ListNode one=oneHead;
+        ListNode two=twoHead;
+        while(temp!=null) {
+            if(temp.data==0) {
+                zero.next=temp;
+                zero=zero.next;
+            }
+            else if(temp.data==1) {
+                one.next=temp;
+                one=one.next;
+            }
+            else {
+                two.next=temp;
+                two=two.next;
+            }
+            temp=temp.next;
+        }
+        if(oneHead.next!=null) {
+            zero.next=oneHead.next;
+        }
+        else {
+            zero.next=twoHead.next;
+        }
+        one.next=twoHead.next;
+        two.next=null;
+         if(zeroHead.next != null) {
+            return zeroHead.next;
+        }
+        else if(oneHead.next != null) {
+            return oneHead.next;
+        }
+        else {
+            return twoHead.next;
+        }
+    }
+}
+
+
+The optimal approach is to sort the linked list containing 0s, 1s and 2s by rearranging the existing node links instead of creating new nodes. First, take a 
+temporary pointer `temp` to traverse the original linked list without losing the original head. Create three dummy nodes, `zeroHead`, `oneHead` and `twoHead`,
+to maintain three separate linked lists for nodes containing 0, 1 and 2 respectively. Initialize three pointers, `zero`, `one` and `two`, pointing to their 
+respective dummy nodes. Now traverse the original list using `temp`. If `temp.data` is 0, connect the current node to the zero list using `zero.next = temp` and 
+move `zero` forward. Similarly, if the data is 1 or 2, connect the existing node to the corresponding list and move that list's pointer forward. Once the 
+traversal is complete, we have three separate linked lists. Now connect these lists in sorted order. First, check whether the list containing 1s exists using 
+`oneHead.next != null`. If it exists, connect the zero list to the one list; otherwise, connect the zero list directly to the two list. Next, connect the last 
+node of the one list to the first node of the two list using `one.next = twoHead.next`. Set `two.next = null` to mark the end of the final list. Finally, return 
+the head of the first non-empty list: check `zeroHead.next` first, then `oneHead.next`, and if both are empty, return `twoHead.next`. This way, we sort the 
+linked list in a single traversal with **O(N) time complexity and O(1) auxiliary space**, without creating any new data nodes.
