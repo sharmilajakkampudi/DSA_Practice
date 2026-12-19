@@ -1,0 +1,97 @@
+Brute force:
+
+brute force is to run a loop to find the total no. of nodes present in the linked list so we use cnt,temp to count
+to clavultae middle we use  forrmula mid=(n/2)+1 again point temp to head and run a while loop until the middle is reached i.e by reducing mid if mid==0
+the middle node is reached and we stop raversing by break and return temp to return the node
+
+
+/*Definition for Singly Linked List
+class ListNode {
+    int val;
+    ListNode next;
+
+    ListNode() {
+        val = 0;
+        next = null;
+    }
+
+    ListNode(int data1) {
+        val = data1;
+        next = null;
+    }
+
+    ListNode(int data1, ListNode next1) {
+        val = data1;
+        next = next1;
+    }
+}
+*/
+
+class Solution {
+    public ListNode middleOfLinkedList(ListNode head) {
+        ListNode temp=head;
+        int cnt=0;
+        while(temp!=null) {
+            cnt++;
+            temp=temp.next;
+        }
+        int mid=((cnt/2)+1);
+        temp=head;
+        while(temp!=null) {
+            mid--;
+            if(mid==0) {
+                break;
+            }
+            temp=temp.next;
+        }
+        return temp;
+    }
+}
+
+
+Optimal approach:
+
+The intuition behind finding the middle of a linked list is to use the Tortoise and Hare Algorithm (Slow and Fast Pointer Technique). We take two pointers, 
+slow and fast, both initially pointing to the head of the linked list. The slow pointer moves one step at a time, whereas the fast pointer moves two steps at a 
+time. Why do we move fast two steps ahead? Because we want the fast pointer to cover the linked list twice as quickly as the slow pointer. When the fast pointer
+reaches the end of the linked list, the slow pointer would have travelled only half the distance, which means it will automatically be at the middle node. 
+For example, consider 1 → 2 → 3 → 4 → 5. Initially, both pointers are at node 1. After the first iteration, slow reaches 2 and fast reaches 3. After the second 
+iteration, slow reaches 3 and fast reaches 5. Now fast has reached the last node, so the loop stops, and slow points to node 3, which is the middle. We use the 
+condition fast != null && fast.next != null because fast moves two steps at a time, so we must make sure that both the current node and the next node exist before 
+moving it. Finally, return slow, which points to the middle node.
+
+
+
+/*Definition for Singly Linked List
+class ListNode {
+    int val;
+    ListNode next;
+
+    ListNode() {
+        val = 0;
+        next = null;
+    }
+
+    ListNode(int data1) {
+        val = data1;
+        next = null;
+    }
+
+    ListNode(int data1, ListNode next1) {
+        val = data1;
+        next = next1;
+    }
+}
+*/
+
+class Solution {
+    public ListNode middleOfLinkedList(ListNode head) {
+        ListNode slow=head;
+        ListNode fast=head;
+        while(fast!=null && fast.next!=null) {
+            slow=slow.next;
+            fast=fast.next.next;
+        }
+        return slow;
+    }
+}
