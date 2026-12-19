@@ -1,0 +1,54 @@
+Optimal approach:
+
+The main idea of this approach is to delete the middle node of a linked list without knowing its position in advance. To find the middle node efficiently, we use the Slow and 
+Fast Pointer (Tortoise and Hare) approach. Initially, both slow and fast point to the head of the linked list. We move the slow pointer one step at a time using slow = slow.next,
+while the fast pointer moves two steps at a time using fast = fast.next.next. We move the fast pointer twice as quickly because when it reaches the end of the linked list, the 
+slow pointer will have travelled half the distance and will point to the middle node. We use the condition fast != null && fast.next != null to ensure that the fast pointer can 
+safely move two steps without going beyond the list. Once the middle node is found, we cannot directly delete it because, in a singly linked list, we need access to the node 
+before it to change its link. Therefore, we initialize another pointer temp at the head and traverse the list until temp.next == slow, which means temp has reached the node 
+immediately before the middle node. Now, we update temp.next = slow.next to connect the previous node directly to the node after the middle node, thereby skipping the middle 
+node and removing it from the linked list. Finally, we return head to get the updated linked list. We also handle the edge case where the list is empty or contains only one 
+node, because deleting the middle node in either case should return null.
+
+
+/*Definition of singly linked list:
+class ListNode {
+    int val;
+    ListNode next;
+
+    ListNode() {
+        val = 0;
+        next = null;
+    }
+
+    ListNode(int data1) {
+        val = data1;
+        next = null;
+    }
+
+    ListNode(int data1, ListNode next1) {
+        val = data1;
+        next = next1;
+    }
+}
+ */
+
+class Solution {
+    public ListNode deleteMiddle(ListNode head) {
+        if(head==null || head.next==null) {
+            return null;
+        }
+        ListNode slow=head;
+        ListNode fast=head;
+        while(fast!=null && fast.next!=null) {
+            slow=slow.next;
+            fast=fast.next.next;
+        }
+        ListNode temp=head;
+        while(temp.next!=slow) {
+            temp=temp.next;
+        }
+        temp.next=slow.next;
+        return head;
+    }
+}
