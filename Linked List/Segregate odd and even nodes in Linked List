@@ -1,0 +1,101 @@
+Brute force:
+
+The approach is to segregate even indexes data and odd indexes data we have tak a new list and store odd index's elements first and then store even elements index 
+so we need to take a arraylist to store elements if list doesnt contain any elements or contains one element return headand take a temporary variable temp to traverse
+the linked list first we need to store odd indexes element so 
+take temp as head and check whether temp and temp.next!=null bcz we need fetch the temp=temp.next.next temp's next's next so temp should be equal to null and 
+temp.next should be null if it is null they will give null pointer exception but there is a edge case here
+for example list is 1->2->3->null first temp=1 not=null so temp=temp.next.next which comes to temp=3 but 3 is a odd index and 3.next is null but we need to store 3
+in the llist right so if temp!=null (last element) add the data in the list
+now even indexs the element after head is the first even index again same loop  and the same edge condition
+now we have a list of segregated data now we have to change the linked list data so first take a variablle i to traverse the array list and temp=head to change the 
+data
+temp!=null  change the temp.data value and increament i  and change temp=temp.next and return head 
+
+
+/*
+Definition of singly linked list:
+class ListNode{
+    public int data;
+    public ListNode next;
+    ListNode() { data = 0; next = null; }
+    ListNode(int x) { data = x; next = null; }
+    ListNode(int x, ListNode next) { data = x; this.next = next; }
+}
+*/
+
+class Solution {
+    public ListNode oddEvenList(ListNode head) {
+        if(head==null || head.next==null) {
+            return head;
+        }
+        ArrayList<Integer> list=new ArrayList<>();
+        ListNode temp=head;
+        while(temp!=null && temp.next!=null) {
+            list.add(temp.data);
+            temp=temp.next.next;
+        }
+        if(temp!=null) {
+            list.add(temp.data);
+        }
+        temp=head.next;
+        while(temp!=null && temp.next!=null) {
+            list.add(temp.data);
+            temp=temp.next.next;
+        }
+        if(temp!=null) {
+            list.add(temp.data);
+        }
+        temp=head;
+        int i=0;
+        while(temp!=null) {
+            temp.data=list.get(i);
+            i++;
+            temp=temp.next;
+        }
+        return head;
+    }
+}
+
+time:O(2N)
+space:O(N)
+
+Optimal approach:
+Instead of taking another list we need to change the links such that odd indexes should be connected to next odd indexes and even indexes should connects to its 
+next even indexes . now check whether the head is empty or it contains atlest one element if its the condition return head.so we need to take two temp varaiable 
+odd and even where odd is pointing to head and even pointing to head's next and stroe that evenpointer to
+evenHead pointer bcz after changing links last odd element should connect to first even index element so we need to remeber it 
+now run a loop where odd,even and odd's next and even next's are not null to avoid null pointer exception and inside the loop we have to change the connection
+of links of the list and like connect odd's next to odd.next.next  and change odd position to new odd and same with even even.next=even.next.next of its
+next even postion and change even to new even position even=even.next and 
+now connect odd that is last odd to even's head which we stored evenHead i.e odd.next=evenHead and now return the head
+
+/*
+Definition of singly linked list:
+class ListNode{
+    public int data;
+    public ListNode next;
+    ListNode() { data = 0; next = null; }
+    ListNode(int x) { data = x; next = null; }
+    ListNode(int x, ListNode next) { data = x; this.next = next; }
+}
+*/
+
+class Solution {
+    public ListNode oddEvenList(ListNode head) {
+        if(head==null || head.next==null) {
+            return head;
+        }
+        ListNode odd=head;
+        ListNode even=head.next;
+        ListNode evenHead=even;
+        while(odd!=null && odd.next!=null && even!=null && even.next!=null) {
+            odd.next=odd.next.next;
+            odd=odd.next;
+            even.next=even.next.next;
+            even=even.next;
+        }
+        odd.next=evenHead;
+        return head;
+    }
+}
