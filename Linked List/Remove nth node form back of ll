@@ -1,0 +1,116 @@
+Brute force:
+
+
+/*Definition for Singly Linked List
+class ListNode {
+    int val;
+    ListNode next;
+
+    ListNode() {
+        val = 0;
+        next = null;
+    }
+
+    ListNode(int data1) {
+        val = data1;
+        next = null;
+    }
+
+    ListNode(int data1, ListNode next1) {
+        val = data1;
+        next = next1;
+    }
+}
+ */
+
+class Solution {
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+        int cnt=0;
+        ListNode temp=head;
+        while(temp!=null) {
+            cnt++;
+            temp=temp.next;
+        }
+        if(cnt==n) {
+            return head.next;
+        }
+        int res=cnt-n;
+        temp=head;
+        while(temp!=null) { 
+            res--;
+            if(res==0) {
+                break;
+            }
+            temp=temp.next;
+        }
+        temp.next=temp.next.next;
+        return head;
+        } 
+    }
+
+
+
+The intuition behind this approach is to first find the total number of nodes in the linked list by traversing it using a temporary pointer temp and maintaining 
+a counter cnt. Since we need to remove the Nth node from the end, we calculate its position from the beginning using res = cnt - n. If cnt == n, it means the node 
+to be deleted is the head itself, so we simply return head.next. Otherwise, start traversing the linked list again from the head until we reach the node just 
+before the node that needs to be deleted. Once we reach that node, update its next pointer to temp.next.next, which skips the node we want to remove and directly
+connects it to the next node. Finally, return the original head because the remaining linked list is our answer. This approach uses two traversals of the linked 
+list and does not require creating any additional nodes.
+
+Time Complexity: O(N)
+Auxiliary Space Complexity: O(1)
+
+Optimal approach:
+
+
+
+The optimal approach to remove the Nth node from the end of a linked list is to use the Two Pointer Technique (Fast and Slow Pointers). Instead of traversing 
+the linked list twice to count the total number of nodes and find the position to delete, we can solve it in a single traversal using two pointers. Initially, 
+take two pointers, fast and slow, both pointing to the head of the linked list. First, move the fast pointer n steps ahead so that there is a gap of n nodes 
+between the two pointers. This gap helps us identify the target node from the end without knowing the total number of nodes. If fast becomes null after moving n 
+steps, it means the node to be deleted is the head itself, so we simply return head.next. Otherwise, move both fast and slow pointers one step at a time until 
+fast.next == null. We use this condition because we want fast to stop at the last node, ensuring that slow stops exactly one node before the node we need to 
+delete. Once slow reaches that position, update slow.next = slow.next.next to skip the target node and connect the previous node directly to the next node. 
+Finally, return the original head as the modified linked list.
+
+
+/*Definition for Singly Linked List
+class ListNode {
+    int val;
+    ListNode next;
+
+    ListNode() {
+        val = 0;
+        next = null;
+    }
+
+    ListNode(int data1) {
+        val = data1;
+        next = null;
+    }
+
+    ListNode(int data1, ListNode next1) {
+        val = data1;
+        next = next1;
+    }
+}
+ */
+
+class Solution {
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+        ListNode fast=head;
+        ListNode slow=head;
+        for(int i=0;i<n;i++) {
+            fast=fast.next;
+        }
+        if(fast==null) {
+            return head.next;
+        }
+        while(fast.next!=null) {
+            slow=slow.next;
+            fast=fast.next;
+        }
+        slow.next=slow.next.next;
+        return head;
+    }
+}
