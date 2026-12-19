@@ -1,0 +1,138 @@
+Stack based approacch:
+
+Use stack to check whether the linked list is palindrome.palindrome is something like the elements should be same even if they are reversed
+ex :mom is mom from both front and back
+so we use stack bcz it follows lifo principle that is last in first out so all the elements are stored in reverse order we create a temporary variable equal to head
+and compare it with peak element of the stack if they are not same it is not a palindrome if the peek is same remove the element from the stack and move temp
+to its next node and again check after checking all nodes return true
+
+/*Definition of singly linked list:
+class ListNode {
+    int val;
+    ListNode next;
+
+    ListNode() {
+        val = 0;
+        next = null;
+    }
+
+    ListNode(int data1) {
+        val = data1;
+        next = null;
+    }
+
+    ListNode(int data1, ListNode next1) {
+        val = data1;
+        next = next1;
+    }
+}
+ */
+
+class Solution {
+    public boolean isPalindrome(ListNode head) {
+        Stack<Integer> st=new Stack<>();
+        ListNode temp=head;
+        while(temp!=null) {
+            st.push(temp.val);
+            temp=temp.next;
+        }
+        temp=head;
+        while(temp!=null) {
+            if(temp.val!=st.peek()) {
+                return false;
+            }
+            st.pop();
+            temp=temp.next;
+        }
+        return true;
+    }
+}
+
+Optimal approach:
+
+The intuition behind checking whether a linked list is a palindrome is to divide the linked list into two halves, reverse the second half, and then compare 
+both halves to check whether their values are equal.
+
+Step 1: Finding the middle of the linked list
+
+First, take two pointers, slow and fast, both pointing to the head of the linked list. Move slow one step at a time and fast two steps at a time. We move fast 
+two steps because it travels twice as quickly as slow. So, when fast reaches the end of the linked list, slow will automatically reach the middle. We use the 
+condition fast.next != null && fast.next.next != null to ensure that fast can safely move two steps ahead. After the loop, slow points to the last node of the 
+first half for both odd- and even-length lists. Therefore, slow.next gives us the starting node of the second half.
+
+Step 2: Reversing the second half
+
+Now, we call reverse(slow.next) to reverse the second half of the linked list. In your approach, we use a Stack to reverse the values. First, traverse the second 
+half and push all its node values into the stack. Since a stack follows LIFO (Last In, First Out), the last value inserted will come out first. Then traverse the 
+second half again and replace each node's value with the topmost stack value using st.peek(), followed by st.pop(). This reverses the values of the second half. 
+We store the returned reference in rList, which points to the beginning of the second half.
+
+Step 3: Comparing both halves
+
+Now, take two pointers: first = head and second = rList. The first pointer starts from the beginning of the original linked list, while second starts from the 
+second half whose values have been reversed. Traverse both lists together and compare their values using first.val != second.val. If any two values are different,
+immediately return false, because the linked list cannot be a palindrome. Otherwise, move both pointers one step forward and continue comparing until the second
+pointer reaches the end. We only need to traverse until second != null because the second half is equal to or shorter than the first half.
+
+Step 4: Returning the result
+
+If all the corresponding values match, return true, because the linked list reads the same forward and backward.
+
+/*Definition of singly linked list:
+class ListNode {
+    int val;
+    ListNode next;
+
+    ListNode() {
+        val = 0;
+        next = null;
+    }
+
+    ListNode(int data1) {
+        val = data1;
+        next = null;
+    }
+
+    ListNode(int data1, ListNode next1) {
+        val = data1;
+        next = next1;
+    }
+}
+ */
+
+class Solution {
+    public ListNode reverse(ListNode newHead) {
+        Stack<Integer> st=new Stack<>();
+        ListNode temp=newHead;
+        while(temp!=null) {
+            st.push(temp.val);
+            temp=temp.next;
+        }
+        temp=newHead;
+        while(temp!=null) {
+            temp.val=st.peek();
+            st.pop();
+            temp=temp.next;
+        }
+        return newHead;
+    }
+    public boolean isPalindrome(ListNode head) {
+        ListNode slow=head;
+        ListNode fast=head;
+        while(fast.next!=null && fast.next.next!=null) {
+            slow=slow.next;
+            fast=fast.next.next;
+        }
+        ListNode rList=reverse(slow.next);
+        ListNode first=head;
+        ListNode second=rList;
+        while(second!=null) {
+            if(first.val!=second.val) {
+                return false;
+            }
+            first=first.next;
+            second=second.next;
+        }
+        return true;
+    }
+}
