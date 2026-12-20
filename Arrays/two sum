@@ -1,0 +1,143 @@
+Two Sum
+1. Understanding the question
+You are given an array nums and an integer target.
+
+You need to find two different elements whose sum is equal to the target and return their indices.
+
+Example:
+nums = [2, 7, 11, 15]
+target = 9
+Here:
+nums[0] + nums[1] = 2 + 7 = 9
+Therefore, the answer is:
+[0, 1]
+Notice that the question asks for indices, not the actual elements.
+2. Brute-force approach
+The simplest approach is to use two loops.
+- The outer loop selects one element.
+- The inner loop checks the remaining elements.
+- If their sum equals the target, return their indices.
+3. Java code – Brute force
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+
+        int n = nums.length;
+
+        for(int i = 0; i < n; i++) {
+            for(int j = i + 1; j < n; j++) {
+
+                if(nums[i] + nums[j] == target) {
+                    return new int[]{i, j};
+                }
+            }
+        }
+
+        return new int[]{};
+    }
+}
+4. Dry run – Brute force
+Input:
+nums = [2, 7, 11, 15]
+target = 9
+Initially, n = 4.
+i	j	nums[i]	nums[j]	Sum	Result
+0	1	2	7	9	Found!
+Since the sum equals the target:
+return new int[]{0, 1};
+We return immediately without checking the remaining elements.
+
+Output:
+[0, 1]
+5. Optimal approach – Using HashMap
+Can we solve this problem without using two loops?
+
+Yes! We can use a HashMap.
+
+Intuition:
+
+Instead of searching for another element using a loop, we calculate what element is needed to complete the target.
+
+The formula is:
+\[
+\text{complement} = \text{target} - \text{current element}
+\]
+For example:
+nums = [2, 7, 11, 15]
+target = 9
+When we encounter 2:
+complement = 9 - 2 = 7;
+This means we need 7 to make the sum equal to 9.
+
+We check whether 7 is already present in our HashMap.
+- If present, return the current index and the stored index.
+- If not present, store the current element and its index.
+6. Java code – Optimal approach
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        for(int i = 0; i < nums.length; i++) {
+
+            int complement = target - nums[i];
+
+            if(map.containsKey(complement)) {
+                return new int[]{map.get(complement), i};
+            }
+
+            map.put(nums[i], i);
+        }
+
+        return new int[]{};
+    }
+}
+7. Dry run – HashMap approach
+Input:
+nums = [2, 7, 11, 15]
+target = 9
+Initially:
+map = {}
+Iteration 1: i = 0
+
+Current element:
+nums[0] = 2;
+Calculate complement:
+complement = 9 - 2 = 7;
+Check:
+map.containsKey(7)
+Since the map is empty, 7 is not present.
+
+So we store:
+map.put(2, 0);
+Now:
+map = {2=0}
+Iteration 2: i = 1
+
+Current element:
+nums[1] = 7;
+Calculate complement:
+complement = 9 - 7 = 2;
+Check:
+map.containsKey(2)
+Yes! 2 is already present in the map.
+
+Now:
+map.get(2) = 0;
+So we return:
+return new int[]{0, 1};
+Answer found
+8. Complexity analysis
+Approach	Time complexity	Space complexity
+Brute force	O(n²)	O(1)
+HashMap	O(n) average	O(n)
+9. Important intuition to remember
+The main idea behind the HashMap approach is:
+
+Instead of searching for the second element, calculate what element is needed and check whether it has already appeared.
+
+For every element:
+1. Calculate target - nums[i].
+2. Check whether the complement exists in the HashMap.
+3. If it exists, return both indices.
+4. Otherwise, store the current element and its index.
+One important point: We check containsKey() before inserting the current element. This ensures that we don't use the same array element twice.
