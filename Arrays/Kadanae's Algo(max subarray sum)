@@ -43,6 +43,7 @@ For optimal approach we use kadane's algo for example [-2,-3,4,-1,-2,1,5,-3] fir
 -3-2=-5 its becoming -5 but if we do not add the max will be -3 instead of -5 . -3 is greater than -5 so we leave it behind  so we initialise sum again to 0
 when sum is less than 0 because when a number is evaluated iwth negative number the value decreases more
 
+if all elements are negative it should print -1 not 0 so we need to store max and then update sum to 0 otherwise we get o/p as 0 instead of -1
 class Solution {
     public int maxSubArray(int[] nums) {
         int n=nums.length;
