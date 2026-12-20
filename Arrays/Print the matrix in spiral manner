@@ -1,0 +1,68 @@
+class Solution {
+    public List<Integer> spiralOrder(int[][] matrix) {
+        int n=matrix.length;
+        int m=matrix[0].length;
+        int top=0;
+        int bottom=n-1;
+        int left=0;
+        int right=m-1;
+        ArrayList<Integer> ans=new ArrayList<>();
+        while(top<=bottom && left<=right) {
+            for(int i=left;i<=right;i++) {
+                ans.add(matrix[top][i]);
+            }
+            top++;
+            for(int i=top;i<=bottom;i++) {
+                ans.add(matrix[i][right]);
+            }
+            right--;
+            if(top<=bottom) {
+            for(int i=right;i>=left;i--) {
+                ans.add(matrix[bottom][i]);
+            }
+            bottom--;
+        }
+            if(left<=right) {
+            for(int i=bottom;i>=top;i--) {
+                ans.add(matrix[i][left]); 
+            }
+            left++;
+                }
+        }
+        return ans;
+    }
+}
+intuition:
+The main idea is to print all the elements of the matrix in a clockwise spiral order, starting from the top-left corner. Instead of randomly moving through the matrix, we divide it into four boundaries: top, bottom, left, and right.
+
+Initially, top points to the first row, bottom points to the last row, left points to the first column, and right points to the last column. We use these four boundaries to traverse the matrix layer by layer.
+
+First, we traverse the top row from left to right and add all its elements to the answer. Once that row is completed, we increment top because we have already visited that row and don't need to visit it again.
+
+Next, we traverse the right column from top to bottom. After completing it, we decrement right because that column has also been visited.
+
+Then, we traverse the bottom row from right to left. Once completed, we decrement bottom to exclude the visited row.
+
+Finally, we traverse the left column from bottom to top. After completing it, we increment left to exclude that column.
+
+Now, the outer layer is completed, and we are left with a smaller inner matrix. We repeat the same four traversals until the boundaries cross each other.
+
+Why do we use the while condition?
+while(top <= bottom && left <= right)
+
+
+This ensures that there are still unvisited rows and columns. Once top becomes greater than bottom or left becomes greater than right, there are no more elements to traverse.
+
+Why do we need the two if conditions?
+
+Sometimes, after completing the top and right traversals, there might not be a bottom row or a left column remaining. If we don't check, we might visit elements that have already been added.
+
+Therefore, we use:
+if(top <= bottom)
+
+
+to check whether a bottom row is available, and:
+if(left <= right)
+
+
+to check whether a left column is available.
