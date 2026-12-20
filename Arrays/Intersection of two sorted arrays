@@ -3,8 +3,9 @@ Brute force:
 Intersection means elements which are common in both the array for example n1[]=[1,2,2,3,3,4,5,6] n2[]=[2,3,3,5,6,6,7] the resultant intersection is
 res[]=[2,3,3,5,6] duplicates are allowed in the result because both 3's are presnent in the both arrays but even there are 2 twos's in the first array it doesnot 
 reflected in the resultant array bcz the first 2 is reserved for first 2 in second array but there is no another 2 in second array for second 2 in the first array 
-so to check this we need to maintain a visited array and that array elements should all be zero if the element is taken it should be changed to 1 which represnts that 
-partucular element is already used and cannot usd by others and we traverse the array and check if there are same elemnts in both arrays
+so to check this we need to maintain a visited array which takes a size of n2 bcz it marks which elemnets of num2 are used and that array elements should all be
+zero if the element is taken it should be changed to 1 which represnts that partucular element is already used and cannot usd by others and we traverse the array 
+and check if there are same elemnts in both arrays
 
 
 class Solution {
