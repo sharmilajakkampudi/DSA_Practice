@@ -1,0 +1,230 @@
+There are two ways of recursions to solve this operation
+1.Parameterised 
+2.Functional
+
+Parameterised:
+In parameterised recursion, we pass the result or accumulated value as a parameter to the recursive function.
+
+class Main {
+    public static void printNum(int i,int n,int sum) {
+        if(i>n) {
+            System.out.println(sum);
+            return ;
+        }
+        sum=sum+i;
+        printNum(i+1,n,sum);
+    }
+    public static void main(String[] args) {
+        printNum(1,5,0);
+    }
+}
+
+We pass the accumulated sum as a parameter to every recursive call. Initially, sum = 0. In each call, we add the current value of i to sum and pass the updated 
+sum to the next recursive call.
+
+When i becomes greater than n, we reach the base condition and print the final sum.
+
+Functional Recursion:
+Definition: In functional recursion, we use the return value of recursive calls to calculate the final result instead of maintaining an accumulated result 
+parameter.
+class Main {
+    public static int  printNum(int n) {
+        if(n==0) {
+            return 0;
+        }
+        return n+ printNum(n-1);
+    }
+    public static void main(String[] args) {
+        System.out.println(printNum(5));
+    }
+}
+
+Our goal is to calculate the sum of numbers from 1 to 5.
+\[
+1+2+3+4+5=15
+\]
+
+2. Intuition – Why do we use recursion here?
+Think about how we calculate the sum manually.
+
+Suppose someone asks you to calculate the sum of numbers from 1 to 5.
+
+You can break the problem into smaller problems:
+- Sum of numbers from 1 to 5 = 5 + sum of numbers from 1 to 4.
+- Sum of numbers from 1 to 4 = 4 + sum of numbers from 1 to 3.
+- Sum of numbers from 1 to 3 = 3 + sum of numbers from 1 to 2.
+- Sum of numbers from 1 to 2 = 2 + sum of numbers from 1 to 1.
+- Sum of numbers from 1 to 1 = 1 + sum of numbers from 1 to 0.
+Instead of calculating everything at once, we repeatedly reduce the problem by 1.
+
+This is exactly what recursion does.
+
+We use:
+return n + printNum(n - 1);
+
+
+Here:
+- n represents the current number.
+- printNum(n - 1) calculates the sum of all numbers before n.
+- We add both results to get the current sum.
+For example:
+Sum(5) = 5 + Sum(4)
+Sum(4) = 4 + Sum(3)
+Sum(3) = 3 + Sum(2)
+Sum(2) = 2 + Sum(1)
+Sum(1) = 1 + Sum(0)
+
+
+But when should we stop reducing the problem?
+
+That's why we need a base condition.
+3. Understanding the base condition
+if (n == 0) {
+    return 0;
+}
+
+
+Why do we use this?
+
+Imagine that recursion keeps decreasing n:
+5 → 4 → 3 → 2 → 1 → 0
+
+
+When n becomes 0, we stop making recursive calls.
+
+But why do we return 0?
+
+Because we are calculating a sum, and adding zero does not change the result.
+
+For example:
+\[
+1+0=1
+\]
+
+So, returning 0 gives us the correct starting point for calculating the sum while the recursive calls return.
+
+Without a base condition, the function would continue calling itself with negative values and would never reach a valid stopping point.
+4. Understanding the recursive call
+Now let's understand this important line:
+return n + printNum(n - 1);
+
+
+Suppose we call:
+printNum(5);
+
+
+The function starts with n = 5.
+
+It needs to calculate:
+5 + printNum(4)
+
+
+But it cannot finish this calculation yet because it doesn't know the result of printNum(4).
+
+So, it calls printNum(4).
+
+Now printNum(4) needs to calculate:
+4 + printNum(3)
+
+
+Again, it waits for printNum(3).
+
+This continues until printNum(0) is reached.
+
+Important: Each function call is waiting for the result of the next recursive call before it can complete its own calculation.
+5. Complete dry run
+Let's divide the execution into two phases.
+Phase 1: Calling phase
+We keep calling the function with n - 1.
+Recursive calls
+1. printNum(5)
+   
+   Needs to calculate 5 + printNum(4).
+2. printNum(4)
+   
+   Needs to calculate 4 + printNum(3).
+3. printNum(3)
+   
+   Needs to calculate 3 + printNum(2).
+4. printNum(2)
+   
+   Needs to calculate 2 + printNum(1).
+5. printNum(1)
+   
+   Needs to calculate 1 + printNum(0).
+6. printNum(0)
+   
+   Base condition is satisfied. Returns 0.
+
+Notice that we haven't calculated the final sum yet. Each call is waiting for the next call to return.
+Phase 2: Returning phase
+Now printNum(0) returns 0.
+
+The pending calculations start completing one by one.
+Function	Calculation	Returned value
+printNum(0)	0	0
+printNum(1)	1 + 0	1
+printNum(2)	2 + 1	3
+printNum(3)	3 + 3	6
+printNum(4)	4 + 6	10
+printNum(5)	5 + 10	15
+Let's understand the returning phase in more detail:
+
+First: printNum(0) returns 0.
+
+Second: The previous call was printNum(1).
+
+It was waiting to calculate:
+return 1 + printNum(0);
+
+
+Now that printNum(0) has returned 0:
+1 + 0 = 1
+
+
+So, printNum(1) returns 1.
+
+Third: printNum(2) was waiting for printNum(1).
+2 + 1 = 3
+
+
+So, printNum(2) returns 3.
+
+Fourth: printNum(3) was waiting for printNum(2).
+3 + 3 = 6
+
+
+So, printNum(3) returns 6.
+
+Fifth: printNum(4) receives 6.
+4 + 6 = 10
+
+
+So, printNum(4) returns 10.
+
+Finally: printNum(5) receives 10.
+5 + 10 = 15
+
+
+So, printNum(5) returns 15.
+
+The main() method receives this final value and prints it.
+FINAL OUTPUT
+15
+
+6. Why is this called functional recursion?
+Look at the difference between these two approaches:
+
+Parameterised recursion:
+sum(i + 1, n, sum + i);
+
+
+We maintain the accumulated sum and pass it to the next recursive call.
+
+Functional recursion:
+return n + printNum(n - 1);
+
+
+We don't maintain a separate accumulated sum. Instead, each function call receives the result from the next recursive call and calculates its own result.
+
+That's why your code is an example of functional recursion.
