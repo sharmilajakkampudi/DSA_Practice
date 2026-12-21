@@ -1,0 +1,15 @@
+class Main {
+    public static void printNum(int n) {
+        if(n==0) return;
+        System.out.println(n);
+        printNum(n-1);
+    }
+    public static void main(String[] args) {
+        printNum(5);
+    }
+}
+
+The idea is to print numbers in descending order, starting from N and going up to 1. Instead of using a loop, we use recursion to print the current number and 
+decrease it by 1 in every recursive call.
+Initially, we call printNum(5). The function prints the current value of n and then calls itself with n-1. This process continues until n becomes 0.
+When n == 0, the base condition is satisfied, and the function returns without making another recursive call.
