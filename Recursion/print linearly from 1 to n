@@ -1,0 +1,21 @@
+class Main {
+    static void printName(int i,int n) {
+        if(i>n) {
+            return;
+        }
+        System.out.println(i);
+        printName(i+1,n);
+    }
+    public static void main(String[] args) {
+        int i=1;
+        printName(i,5);
+    }
+}
+
+The idea is to print numbers starting from 1 until we reach N. Instead of using a loop, we use recursion and an additional variable i to keep track of the current 
+number.
+
+Initially, we pass i = 1 and n = 5. Every time the function is called, it prints the current value of i and then calls itself with i + 1. This increases the number
+by 1 in every recursive call.
+
+We continue this process until i becomes greater than n. When i > n, the base condition is satisfied, and the function returns without making another recursive call.
