@@ -1,0 +1,40 @@
+Here factorial is caluclated by functional recursion
+
+class Solution {
+    public int factorial(int n) {
+        if(n==0 || n==1) {
+            return 1;
+        }
+        return n* factorial(n-1);
+    }
+}
+
+what factorial means if n is 5 =5*f(4)  goes to function 4 4=4*f(3) the 4 goes to wait and again function is called goes to 3 3=3*f(2) wait and to 2 2*f(1) the factorial  and reapeation of wait
+of both 0 and 1 is 1 so when they reach 1 or 0 the base conditions is reached and returns 1 next again returns 2*1 and returns 3*2 and returns 6*4 and returns 
+24*5 and finally 120 is returned for the factorial of example 5 
+
+Factorial using functional recursion – Intuition
+Factorial means multiplying a number by all the positive integers smaller than it until we reach 1.
+
+For example, if n = 5, we need to calculate:
+\[
+5! = 5 \times 4 \times 3 \times 2 \times 1 = 120
+\]
+In functional recursion, we break the problem into smaller problems by calling the same function with n-1.
+
+Initially, factorial(5) is called. It returns 5 * factorial(4). Now the function is called with 4, which returns 4 * factorial(3). Similarly, it keeps calling itself with decreasing values until it reaches 1.
+
+When n becomes either 0 or 1, the base condition is satisfied, and the function returns 1. Now the pending function calls start returning one by one, multiplying their current value of n with the result returned by the previous recursive call.
+Returning phase
+factorial(1) = 1
+factorial(2) = 2 * 1  = 2
+factorial(3) = 3 * 2  = 6
+factorial(4) = 4 * 6  = 24
+factorial(5) = 5 * 24 = 120
+Therefore, the final answer is 120.
+One important point to remember
+You correctly identified the key concept:
+- During the calling phase, n keeps decreasing.
+- When the base condition is reached, recursion stops.
+- During the returning phase, multiplication happens using the returned values.
+This is exactly how functional recursion works!
