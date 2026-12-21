@@ -1,0 +1,20 @@
+class Main {
+    public static void printNum(int i,int n) {
+        if(i>n) return;
+        printNum(i+1,n);
+        System.out.println(i);
+    }
+    public static void main(String[] args) {
+        printNum(1,5);
+    }
+}
+We need to print numbers from N to 1, but instead of directly printing the numbers while moving forward, we use the returning phase of recursion.
+
+We start with i = 1 and keep increasing i until it becomes greater than n. Once i > n, the recursion stops. Now, the function calls start returning one by one. 
+Since System.out.println(i) is written after the recursive call, each function prints its own stored value of i while returning.
+
+Therefore, even though we move from 1 to N during the calling phase, we get the output from N to 1 during the returning phase.
+
+Example: For n = 5, the output is 5 4 3 2 1.
+
+Key idea: Go from 1 to N while calling, and print from N to 1 while returning.
