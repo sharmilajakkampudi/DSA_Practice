@@ -1,0 +1,57 @@
+Selection Sort:
+Arranging in order
+step1-select the minimum from the array and swap it with the first  element and keep the remaining as it is.same again now the first element is sorted from 
+the second element the array is unsorted so again find the minimum and swap with the first element of unsorted arry i.e from second element keep remaining as it is
+This is selectiion sort that is find minimum and swap
+
+
+class Solution {
+    public int[] selectionSort(int[] nums) {
+        int n=nums.length;
+        for(int i=0;i<=n-2;i++) {
+            int mini=i;
+            for(int j=i;j<=n-1;j++) {
+                if(nums[j]<nums[mini]) {
+                    mini=j;
+                }
+            }
+            int temp=nums[mini];
+            nums[mini]=nums[i];
+            nums[i]=temp;
+        }
+        return nums;
+    }
+}
+
+
+The main idea of Selection Sort is to repeatedly find the smallest element from the unsorted part of the array and place it in its correct position.
+
+We divide the array into two parts: the sorted part and the unsorted part. Initially, the entire array is unsorted.
+
+We start from index 0 and assume that the element at that index is the smallest by storing its index in mini.
+
+Then we traverse the remaining unsorted part using another loop (j) to find the actual smallest element. Whenever we find an element smaller than the current minimum, we update mini with its index.
+
+After finding the smallest element, we swap it with the element at index i. This places the smallest element in its correct position.
+
+We repeat the same process for the next position until the array is sorted.
+
+Why does the outer loop run from 0 to n-2?
+
+Because if an array contains n elements, we only need to find and place the smallest elements in the first n-1 positions. Once these positions are correctly sorted, the last remaining element automatically falls into its correct position. Therefore, we don't need another pass for the last element.
+
+Why does the inner loop run from i to n-1?
+
+Because we need to search the entire unsorted part of the array to find the smallest element. The unsorted part starts at index i and extends up to index n-1, which is the last valid index of the array. Therefore, we include n-1 in the inner loop.
+Example
+Consider an array of 5 elements:
+[5, 3, 4, 1, 2]
+
+
+- Outer loop: i = 0 to 3 (n-2), because only 4 passes are required.
+- Inner loop: j = i to 4 (n-1), because we must check all remaining unsorted elements.
+After each pass:
+Pass 1: [1, 3, 4, 5, 2]
+Pass 2: [1, 2, 4, 5, 3]
+Pass 3: [1, 2, 3, 5, 4]
+Pass 4: [1, 2, 3, 4, 5]
