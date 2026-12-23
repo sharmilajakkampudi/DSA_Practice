@@ -1,0 +1,27 @@
+we check whethere the string is palindrome or not palindrome means the orginal strings and reversed string should be same ex:mam,mom,madam,dad etc
+so we check if s.charAt(i)!=s.charAt(n-i-1) th character if they are not equal return false because if one not equal also it is not a palindrome if not check until 
+the pointer is greater than n/2 which means mid index is reacjed and it returns true because if the base condition is reacjed all are same and it is a palindrome
+and we reti=urn true
+
+class Main {
+    public static boolean isPalindrome(String s,int i) {
+        if(i>=s.length()/2) return true;
+        if(s.charAt(i)!=s.charAt(s.length()-i-1)) {
+            return false;
+        }
+        return isPalindrome(s, i+1);  
+    }
+    public static void main(String[] args) {
+        String s="madam";
+        boolean res=isPalindrome(s, 0);
+        System.out.println(res);
+    }
+}
+
+We can compare the characters from both ends of the string, moving towards the middle.
+
+If the characters at both ends are equal, we move to the next pair. We continue this process using recursion.
+
+If any pair of characters is different, the string is not a palindrome, so we return false immediately.
+
+If we successfully reach the middle of the string without finding any mismatch, it means all the corresponding characters are equal. Therefore, we return true.
