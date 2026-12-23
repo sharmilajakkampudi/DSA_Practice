@@ -1,0 +1,23 @@
+class Solution {
+    public ArrayList<Character> reverse(ArrayList<Character> s,int i) {
+        if(i>=s.size()/2) return s;
+        char temp=s.get(i);
+        s.set(i,s.get(s.size()-i-1));
+        s.set(s.size()-i-1,temp);
+        return reverse(s,i+1);
+    }
+    public ArrayList<Character> reverseString(ArrayList<Character> s) {
+        return reverse(s,0);
+    }
+}
+
+
+We can reverse it by swapping elements from both ends and moving towards the middle.
+
+We use a variable i to point to the element from the left side. To find the corresponding element from the right side, we use s.size() - i - 1.
+
+First, we store the left-side element in a temporary variable temp. Then we replace the left element with the right element and the right element with the value stored in temp.
+
+After swapping, we increment i and make a recursive call to repeat the same process for the next pair of elements.
+
+We continue until i reaches the middle of the ArrayList. At that point, all the required elements have been swapped, so we return the reversed ArrayList.
