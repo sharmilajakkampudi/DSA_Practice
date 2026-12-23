@@ -25,3 +25,19 @@ If the characters at both ends are equal, we move to the next pair. We continue 
 If any pair of characters is different, the string is not a palindrome, so we return false immediately.
 
 If we successfully reach the middle of the string without finding any mismatch, it means all the corresponding characters are equal. Therefore, we return true.
+
+
+2nd in any code editor:
+
+class Solution { 
+    public boolean palindrome(String s,int i) {
+        if(i>s.length()/2) return true;
+        if(s.charAt(i)!=s.charAt(s.length()-i-1)) {
+            return false;
+        }
+        return palindrome(s,i+1);
+    }
+    public boolean palindromeCheck(String s) {
+        return palindrome(s,0);
+    }
+}
