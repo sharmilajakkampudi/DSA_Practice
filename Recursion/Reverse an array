@@ -1,0 +1,47 @@
+Using two pointer approach :
+two pointer approach is we keep two pointers at both end we exchane them and move the pointers using recursion and stop when the left pointer is greater than equal to
+right which means the array is reached middle and nothing need to swap
+
+
+class Main {
+    public static void reverse(int[] nums,int left,int right) {
+        if(left>=right) return;
+        int temp=nums[left];
+        nums[left]=nums[right];
+        nums[right]=temp;
+        reverse(nums,left+1,right-1);
+    }
+    public static void main(String[] args) {
+        int nums[]={1,2,3,4,5};
+        int n=nums.length;
+        reverse(nums,0,n-1);
+        for(int i=0;i<n;i++) {
+            System.out.print(nums[i] + " ");
+        }
+    }
+}
+
+Using single variable:
+we use single loop to reverse an array we swap i and n-i-1 variable until i>=n/2 which represnets the i reached middle and there is no need to swap the basic
+condition for recursion 
+
+
+class Main {
+    public static void reverse(int[] nums,int i) {
+        int n=nums.length;
+        if(i>=n/2) return;
+        int temp=nums[i];
+        nums[i]=nums[n-i-1];
+        nums[n-i-1]=temp;
+        reverse(nums,i+1);
+
+    }
+    public static void main(String[] args) {
+        int nums[]={1,2,3,4,5};
+        int n=nums.length;
+        reverse(nums,0);
+        for(int i=0;i<n;i++) {
+            System.out.print(nums[i] + " ");
+        }
+    }
+}
