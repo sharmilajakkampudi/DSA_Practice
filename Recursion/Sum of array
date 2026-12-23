@@ -1,0 +1,17 @@
+class Solution {
+    public int sum(int[] arr,int i,int total) {
+        if(i>=arr.length) return total;
+        total+=arr[i];
+        return sum(arr,i+1,total);
+    }
+    public int arraySum(int arr[]) {
+        return sum(arr,0,0);
+    }
+}
+
+
+We can calculate the sum by visiting each array element one by one and adding it to a variable called total.
+
+We start from the first index (i = 0). In every recursive call, we add the current element arr[i] to total and move to the next index by incrementing i.
+
+We continue this process until i reaches the length of the array. At that point, we have visited all the elements, so we return the accumulated total.
