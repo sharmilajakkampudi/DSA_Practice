@@ -1,0 +1,96 @@
+Multiple recursion:
+class Solution {
+    public int fib(int n) {
+        if(n<=1) return n;
+        int last=fib(n-1);
+        int sLast=fib(n-2);
+        return last+sLast;
+    }
+}
+
+How can we find the Nth Fibonacci number using recursion?
+
+In the Fibonacci series, every number is the sum of the previous two numbers.
+
+The series starts with:
+0, 1, 1, 2, 3, 5, 8, 13, 21, ...
+
+
+To find the Fibonacci number at position n, we need to add the Fibonacci numbers at positions n-1 and n-2.
+
+So, the formula is:
+\[
+fib(n) = fib(n-1) + fib(n-2)
+\]
+
+We use recursion to calculate these two previous Fibonacci numbers.
+Understanding the code
+1. Base condition
+if(n <= 1) return n;
+
+
+The first two Fibonacci numbers are:
+- fib(0) = 0
+- fib(1) = 1
+These are our stopping conditions. When n becomes 0 or 1, we directly return n.
+
+2. Calculate the previous Fibonacci number
+int last = fib(n-1);
+
+
+This calculates the Fibonacci number at position n-1.
+
+3. Calculate the second previous Fibonacci number
+int sLast = fib(n-2);
+
+
+This calculates the Fibonacci number at position n-2.
+
+4. Add both results
+return last + sLast;
+
+
+We add the two previous Fibonacci numbers and return the result.
+Dry run: n = 4
+We need to calculate:
+\[
+fib(4) = fib(3) + fib(2)
+\]
+
+Expanding the recursive calls:
+fib(4)
+     |
+     ├── fib(3)
+     |      |
+     |      ├── fib(2) = 1
+     |      └── fib(1) = 1
+     |      
+     |      fib(3) = 1 + 1 = 2
+     |
+     └── fib(2)
+            |
+            ├── fib(1) = 1
+            └── fib(0) = 0
+
+            fib(2) = 1 + 0 = 1
+
+
+Finally:
+fib(4) = fib(3) + fib(2)
+       = 2 + 1
+       = 3
+
+
+Output: 3
+Complexity
+- Time Complexity: O(2ⁿ) approximately, because each call creates two more recursive calls.
+- Space Complexity: O(N), due to the maximum recursion call stack depth.
+Key takeaway
+Unlike the previous recursion problems where we made one recursive call, here we make two recursive calls:
+fib(n-1);
+fib(n-2);
+
+
+Both calls calculate previous Fibonacci numbers, and we add their results to get the current Fibonacci number.
+
+This is called multiple recursion because each function call makes more than one recursive call.
