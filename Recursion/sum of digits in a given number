@@ -1,0 +1,22 @@
+The question is to returm sum of digits in a given num for example 529 sum is 16 and we have to do again if the sum is more than single digit i.e 1+6 =7 is the result
+class Solution {
+    public int add(int num,int sum) {
+        if(num==0) return sum;
+        int dig=num%10;
+        sum+=dig;
+        return add(num/10,sum);
+    }
+    public int addDigits(int num) {
+        if(num<10) return num;
+        int s=add(num,0);
+        return addDigits(s);
+    }
+}
+
+We can solve this using two recursive functions.
+
+First, we use the add() function to calculate the sum of all digits in a number. We extract the last digit using % 10, add it to sum, and remove the last digit using / 10. We continue this process until the number becomes 0. Once all digits are processed, we return the accumulated sum.
+
+Next, in the addDigits() function, we check whether the number is already a single-digit number. If it is, we return it. Otherwise, we call the add() function to calculate the sum of its digits and then recursively call addDigits() again with the new sum.
+
+This process continues until the result becomes a single-digit number.
