@@ -45,3 +45,20 @@ class Main {
         }
     }
 }
+
+
+in code editor method:
+
+class Solution {
+    public int[] reverse(int[] nums,int i) {
+        int n=nums.length;
+        if(i>=n/2) return nums;
+        int temp=nums[i];
+        nums[i]=nums[n-i-1];
+        nums[n-i-1]=temp;
+        return reverse(nums,i+1);
+    } 
+    public int[] reverseArray(int[] nums) {
+        return reverse(nums,0);
+    }
+}
