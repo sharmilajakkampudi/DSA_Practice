@@ -1,0 +1,62 @@
+Bubble sort pushes max to the last by adjancent swaps compares the adjacent two elements if they are not in order it swaps their places adajacent and again compare
+with next element 
+
+class Solution {
+    public int[] bubbleSort(int[] nums) {
+        int n = nums.length;
+
+        for(int i = 0; i < n-1; i++) {
+            for(int j = 0; j < n-i-1; j++) {
+
+                if(nums[j] > nums[j+1]) {
+                    int temp = nums[j];
+                    nums[j] = nums[j+1];
+                    nums[j+1] = temp;
+                }
+            }
+        }
+
+        return nums;
+    }
+} 
+The main idea of Bubble Sort is to repeatedly compare two adjacent elements and swap them if they are in the wrong order.
+
+We want to sort the array in ascending order, so the smaller elements should be on the left and the larger elements should be on the right.
+
+After every pass, the largest element in the unsorted portion moves to its correct position at the end.
+
+Let's understand why we use n-1 and n-i-1 through the intuition itself.
+1. Why do we use i < n-1 in the outer loop?
+Imagine an array containing 5 elements:
+
+[5, 3, 4, 1, 2]
+
+We need at most 4 passes to sort these 5 elements.
+
+Why?
+- After pass 1, the largest element reaches the last position.
+- After pass 2, the second-largest element reaches the second-last position.
+- After pass 3, the third-largest element reaches its correct position.
+- After pass 4, the remaining elements are sorted.
+Once the first 4 positions are correctly arranged, the fifth element must also be in its correct position.
+
+Therefore, for an array of n elements, we need at most n-1 passes.
+
+That's why we write:
+for(int i = 0; i < n-1; i++)
+
+
+Here, i represents the number of passes already completed.
+2. Why do we use j < n-i-1 in the inner loop?
+This is the most important part.
+
+The inner loop compares adjacent elements:
+if(nums[j] > nums[j+1])
+
+
+After every pass, the largest unsorted element reaches the end.
+
+So, we don't need to check the elements that are already sorted at the end.
+
+
+
