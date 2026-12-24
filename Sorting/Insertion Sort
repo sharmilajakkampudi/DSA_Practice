@@ -1,0 +1,26 @@
+class Solution {
+    public int[] insertionSort(int[] nums) {
+        int n=nums.length;
+        for(int i=1;i<n;i++) {
+            int j=i;
+            while(j>0 && nums[j-1]>nums[j]) {
+                int temp=nums[j-1];
+                nums[j-1]=nums[j];
+                nums[j]=temp;
+                j--;
+            }
+        }
+        return nums;
+    }
+}
+
+
+
+Insertion Sort works by maintaining a sorted portion on the left side of the array and an unsorted portion on the right side. Initially, we consider the first element 
+as sorted because a single element is always sorted, so we start the outer loop with i = 1 and continue while i < n, where i selects the next element that needs to be 
+inserted into its correct position. We initialize j = i because we use j to move the selected element towards the left. The while loop checks two conditions: j > 0 
+ensures that we don't move beyond the first index and access an invalid index like nums[-1], while nums[j-1] > nums[j] checks whether the previous element is greater 
+than the current element. If it is greater, we swap the two elements using a temporary variable and decrease j with j-- to check whether the selected element needs to
+move further left. We continue swapping until the previous element is smaller than or equal to the current element, or j reaches 0. At that point, the selected element
+is in its correct position in the sorted portion. The outer loop then selects the next element and repeats the same process until all elements are inserted into their 
+correct positions and the entire array becomes sorted.
