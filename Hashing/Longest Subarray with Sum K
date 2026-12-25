@@ -1,0 +1,39 @@
+import java.util.*;
+class Solution {
+    public int longestSubarray(int[] arr, int k) {
+        HashMap<Integer,Integer> map=new HashMap<>();
+        int maxLen=0;
+        int sum=0;
+        for(int i=0;i<arr.length;i++) {
+            sum+=arr[i];
+            if(sum==k) {
+                maxLen=Math.max(maxLen,i+1);
+            }
+            int rem=sum-k;
+            if(map.containsKey(rem)) {
+                int len=i-map.get(rem);
+                maxLen=Math.max(len,maxLen);
+            }
+            if(!map.containsKey(sum)) {
+            map.put(sum,i);
+            }
+        }
+        return maxLen;
+    }
+}
+
+
+The main idea of this problem is to find the length of the longest continuous subarray whose sum is equal to k. We use the Prefix Sum + HashMap technique to solve it
+in O(N) average time. First, we maintain a variable sum to calculate the prefix sum, which means the sum of all elements from index 0 to the current index, 
+and a HashMap to store each prefix sum along with the index where it first occurred. As we traverse the array, we add the current element to sum. 
+If sum == k, it means the subarray starting from index 0 and ending at the current index has the required sum, so we calculate its length using i + 1. 
+Next, we calculate rem = sum - k, because if the current prefix sum is sum and an earlier prefix sum is rem, the sum of elements between that earlier index and 
+the current index will be k. Therefore, we check whether rem exists in the HashMap; if it exists, we calculate the subarray length using i - map.get(rem) and 
+update maxLen if this length is greater than the previous maximum. After checking for the required subarray, we store the current prefix sum and its index in the
+HashMap only if that prefix sum is not already present. This is very important because we want to preserve the first occurrence (earliest index) of every prefix 
+sum: if the same prefix sum appears again at a later index, updating its index would make future subarray lengths smaller, whereas keeping the earlier index gives 
+us the possibility of finding a longer subarray. We also need to handle the case where the required subarray starts from index 0, which is why we check sum == k 
+separately; alternatively, we can initialize the map with {0 = -1}, which handles this case automatically. This approach works even when the array contains 
+positive numbers, negative numbers or zeros, because it does not depend on the sum continuously increasing or decreasing. If no subarray has sum k, maxLen remains 
+0 and we return 0. Thus, by traversing the array once, using prefix sums to calculate the required sum and a HashMap to remember the earliest occurrence of each 
+prefix sum, we find the longest subarray in O(N) average time and O(N) auxiliary space.
