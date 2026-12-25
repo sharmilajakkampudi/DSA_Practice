@@ -1,0 +1,56 @@
+class Solution {
+    public int pivot(int[] nums,int low,int high) {
+        int p=nums[low];
+        int i=low+1;
+        int j=high;
+        while(i<=j) {
+            while(i<=high && nums[i]<=p) {
+                i++;
+            }
+            while(j>=low+1 && nums[j]>p) {
+                j--;
+            }
+            if(i<j) {
+                int temp=nums[i];
+                nums[i]=nums[j];
+                nums[j]=temp;
+            }
+        }
+        int temp=nums[low];
+        nums[low]=nums[j];
+        nums[j]=temp;
+        return j;
+    }
+    public void sort(int[] nums,int low,int high) {
+        if(low<high) {
+            int pIndex=pivot(nums,low,high);
+            sort(nums,low,pIndex-1);
+            sort(nums,pIndex+1,high);
+        }
+    }
+    public int[] quickSort(int[] nums) {
+        sort(nums,0,nums.length-1);
+        return nums;
+    }
+}
+
+
+
+
+Quick Sort works on the Divide and Conquer technique. The main idea is to select one element as a pivot and place it in its correct sorted position by rearranging 
+the elements around it. In our code, we select the first element of the current portion as the pivot using int p = nums[low]. We then initialize two pointers,
+i = low + 1 and j = high, where i moves from left to right and j moves from right to left. The purpose of these two pointers is to find elements that are on the 
+wrong sides of the pivot. The left pointer i moves forward as long as nums[i] <= p, because these elements are already on the correct left side of the pivot. 
+It stops when it finds an element greater than the pivot, which should be on the right side. Similarly, the right pointer j moves backward as long as nums[j] > p,
+because these elements are already on the correct right side. It stops when it finds an element smaller than or equal to the pivot, which should be on the left 
+side. We continue this process inside while(i <= j) because we need to keep partitioning until the two pointers cross. When both pointers find elements on the
+wrong sides, we swap them using a temporary variable so that the smaller element moves to the left and the greater element moves to the right. We repeat this until
+the pointers cross, which means the partitioning process is complete. At that point, we swap the pivot with the element at index j using nums[low] and nums[j],
+placing the pivot in its correct sorted position, and return j as the pivot index. The sort() function then uses this returned index to recursively sort the left
+portion using sort(nums, low, pIndex - 1) and the right portion using sort(nums, pIndex + 1, high). We exclude the pivot from both recursive calls because it is 
+already in its correct position and does not need to be sorted again. We use if(low < high) as the base condition because sorting is required only when a portion 
+has at least two elements; if it contains zero or one element, it is already sorted. This process continues until all portions contain zero or one element, and 
+the entire array becomes sorted. Unlike Merge Sort, Quick Sort does not require a separate merging step because it rearranges the elements directly in the 
+original array during partitioning. The time complexity is O(N log N) in the best and average cases and O(N²) in the worst case when partitions are highly 
+unbalanced. The auxiliary space complexity is O(log N) on average for the recursion stack and O(N) in the worst case. In short, remember that pivot() places the 
+pivot in its correct position by partitioning the array, while sort() recursively sorts the portions on either side of the pivot.
