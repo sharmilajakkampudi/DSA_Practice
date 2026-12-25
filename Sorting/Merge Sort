@@ -1,0 +1,61 @@
+class Solution {
+    public void merge(int[] nums,int low,int mid,int high) {
+        ArrayList<Integer> list=new ArrayList<>();
+        int left=low;
+        int right=mid+1;
+        while(left<=mid && right<=high) {
+            if(nums[left]<=nums[right]) {
+                list.add(nums[left]);
+                left++;
+            }
+            else {
+                list.add(nums[right]);
+                right++;
+            }
+        }
+        while(left<=mid) {
+                list.add(nums[left]);
+                left++;
+            }
+            while(right<=high) {
+                list.add(nums[right]);
+                right++;
+            }
+            for(int i=low;i<=high;i++) {
+                nums[i]=list.get(i-low);
+            }
+    }
+    public void sort(int[] nums,int low,int high) {
+        if(low>=high) return;
+        int mid=(low+high)/2;
+        sort(nums,low,mid);
+        sort(nums,mid+1,high);
+        merge(nums,low,mid,high);
+    }
+    public int[] mergeSort(int[] nums) {
+    sort(nums,0,nums.length-1);
+    return nums;
+    }
+}
+
+
+
+
+
+Merge Sort works on the Divide and Conquer technique. The main idea is to repeatedly divide the array into two halves until every part contains only one element, 
+because a single element is already sorted. The sort() function is responsible for dividing the array. Here, low represents the starting index, high represents the
+ending index, and mid = (low + high) / 2 finds the middle index. We use if(low >= high) return; as the base condition because when low == high, only one element is
+present, so there is no need to divide it further. We recursively call sort(nums, low, mid) to divide and sort the left half and sort(nums, mid + 1, high) to divide
+and sort the right half. Once both halves are sorted, we call merge(nums, low, mid, high) to combine them into one sorted section. The merge() function receives 
+two already-sorted halves and combines them in sorted order. For this, we create an ArrayList<Integer> list to temporarily store the sorted elements without 
+overwriting the original array before comparisons are complete. We use two pointers, left = low and right = mid + 1, where left points to the first element of the 
+left half and right points to the first element of the right half. In the first while(left <= mid && right <= high) loop, we compare the elements at both pointers 
+and add the smaller element to the temporary list, then move the corresponding pointer forward. This continues until one of the halves becomes empty. After that, 
+the second while(left <= mid) loop adds any remaining elements from the left half, and the third while(right <= high) loop adds any remaining elements from the 
+right half. We need these loops because the first loop stops as soon as either half becomes empty, but the other half may still contain elements. Finally, the for 
+loop copies the sorted elements from the temporary list back into the original array using nums[i] = list.get(i - low). We subtract low because the temporary list 
+starts at index 0, while the original array section may start at a different index. For example, if the two sorted halves are [3, 5] and [2, 8], the merge
+function compares their elements and produces [2, 3, 5, 8]. The overall process is that sort() keeps dividing the array until individual elements are reached, 
+and as recursive calls return, merge() combines the smaller sorted sections into larger sorted sections until the entire array becomes sorted. The time complexity 
+of Merge Sort is O(N log N) in the best, average, and worst cases. Its auxiliary space complexity is O(N) for the temporary list, with an additional O(log N) 
+recursion stack space. In short, remember that sort() divides the array, while merge() combines two sorted halves into one sorted section.
