@@ -1,0 +1,28 @@
+class Solution {
+    public int search(int[] nums, int target) {
+        int low=0;
+        int high=nums.length-1;
+        while(low<=high) {
+            int mid=(low+high)/2;
+            if(nums[mid]==target) {
+                return mid;
+            }
+            else if(nums[mid]>target) {
+                high=mid-1;
+            }
+            else {
+                low=mid+1;
+            }
+        }
+        return -1;  
+    }
+}
+
+
+Binary Search works by repeatedly dividing a sorted array into two halves to find the target element efficiently. Instead of checking every element one by one, 
+I maintain three pointers: low, high, and mid, where low represents the starting index, high represents the ending index, and mid represents the middle index. 
+First, I calculate the middle index and compare the middle element with the target. If both are equal, I have found the target and return its index. If the middle 
+element is smaller than the target, I know that the target can only be on the right side because the array is sorted, so I eliminate the left half by updating 
+low = mid + 1. If the middle element is greater than the target, I eliminate the right half by updating high = mid - 1. I repeat this process until I find the 
+target or low becomes greater than high, which means the target is not present in the array. Since I eliminate half of the remaining elements in every iteration,
+Binary Search takes O(log N) time.
