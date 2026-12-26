@@ -1,0 +1,32 @@
+The floor of x is the largest element in the array which is smaller than or equal to x. The ceiling of x is the smallest element in the array greater than or equal to 
+x. If no floor or ceil exists, output -1.
+
+class Solution {
+    public int[] getFloorAndCeil(int[] nums, int x) {
+       int low=0;
+       int high=nums.length-1;
+       int floor=-1;
+       int ceil=-1;
+       while(low<=high) {
+        int mid=(low+high)/2;
+        if(nums[mid]<=x) {
+            floor=nums[mid];
+            low=mid+1;
+        }
+        if(nums[mid]>=x) {
+            ceil=nums[mid];
+            high=mid-1;
+        }
+       }
+       return new int[]{floor,ceil};
+    }
+}
+
+
+
+The intuition behind this code is to find both the floor (largest element smaller than or equal to x) and ceil (smallest element greater than or equal to x) in a 
+sorted array using binary search. We start by checking the middle element. If nums[mid] <= x, it means the current element can be a possible floor, so we store it 
+in floor and move towards the right half to find a bigger element that is still less than or equal to x. Similarly, if nums[mid] >= x, it can be a possible ceil, 
+so we store it in ceil and move towards the left half to find a smaller element that is still greater than or equal to x. We use two independent if conditions 
+because when nums[mid] == x, the element is both the floor and the ceil, so both variables must be updated. We continue until the search space becomes empty, and 
+finally return both values. If no valid floor or ceil exists, their respective values remain -1.
