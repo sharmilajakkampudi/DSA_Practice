@@ -1,0 +1,28 @@
+Lower bound means first element which is equal to or greater than the target element
+
+class Solution {
+    public int lowerBound(int[] nums, int x) {
+        int low=0;
+        int high=nums.length-1;
+        int ans=nums.length;
+        while(low<=high) {
+            int mid=(low+high)/2;
+            if(nums[mid]>=x) {
+                ans=mid;
+                high=mid-1;
+            }
+            else {
+                low=mid+1;
+            }
+        }
+        return ans;
+     }
+}
+
+
+The intuition behind this code is to find the first element in a sorted array that is greater than or equal to the target x using binary search. We start by checking
+the middle element. If nums[mid] is smaller than x, we know that the element and everything to its left cannot be our answer, so we move to the right half by updating
+low = mid + 1. If nums[mid] is greater than or equal to x, we have found a possible answer, so we store its index in ans. However, we don't stop there because there
+might be another valid element before it. Therefore, we move towards the left half by updating high = mid - 1 to find an even smaller valid index. We repeat this 
+process until the search space becomes empty i.e half>low. Finally, ans contains the first valid index. If no element satisfies the condition, the initially 
+assigned value nums.length is returned.
