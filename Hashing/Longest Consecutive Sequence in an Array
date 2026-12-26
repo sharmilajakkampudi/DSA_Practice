@@ -1,0 +1,28 @@
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        HashSet<Integer> set=new HashSet<>();
+        int cnt=0;
+        int max=1;
+        for(int i=0;i<nums.length;i++) {
+            set.add(nums[i]);
+        }
+        for(int num:nums) {
+            if(!set.contains(num-1)) {
+               int curr=num;
+               cnt=1;
+               while(set.contains(curr+1)) {
+                curr++;
+                cnt++;
+               } 
+            }
+            max=Math.max(max,cnt);
+        }
+        return max;
+    }
+}
+
+
+This approach we take a unorderd set that is hashset add all the array elements in the set now we iterate the set and check the presnt element-1 is 
+presnt in the set or not if the previous elemet is not there then it is the starting of a sequence so we stroe that as current number and update 
+count to 1 and while using while loop we claculate the length of its sequence using max if the previos element is there then it is some of the middle number
+in the sequence so we iterate the next elemet in set
