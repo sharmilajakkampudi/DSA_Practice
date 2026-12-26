@@ -1,0 +1,28 @@
+class Solution {
+    public int recursion(int[] nums,int low,int high,int target) {
+        if(low>high) return -1;
+        int mid=(low+high)/2;
+        if(nums[mid]==target) {
+            return mid;
+        }
+        else if(nums[mid]>target) {
+            return recursion(nums,low,mid-1,target);
+        }
+        else {
+            return recursion(nums,mid+1,high,target);
+        }
+    }
+    public int search(int[] nums, int target) {
+        return recursion(nums,0,nums.length-1,target);
+    } 
+}
+
+
+In Recursive Binary Search, I use three parameters: low, high, and target to search for an element in a sorted array. Initially, low points to the first index and
+high points to the last index. I first check the base condition low > high, which means the search space has become empty and the target is not present, 
+so I return -1. Otherwise, I calculate the middle index using mid = low + (high-low)/2 and compare nums[mid] with the target. If both are equal, I return the middle
+index because the element is found. If nums[mid] is greater than the target, I know the target can only be in the left half, so I recursively call the function with 
+low and mid-1. If nums[mid] is smaller than the target, I search the right half by recursively calling the function with mid+1 and high. I use return before the
+recursive calls so that the result found by the next function call is passed back through the previous calls. This process continues until the target is found or the
+search space becomes empty. Since every recursive call eliminates half of the remaining elements, the time complexity is O(log N), and the auxiliary space 
+complexity is O(log N) because of the recursive call stack.
