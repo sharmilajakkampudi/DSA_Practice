@@ -1,0 +1,29 @@
+In search insert position should return the index if the target is found. If not, return the index where it would be if it were inserted in order.
+
+class Solution {
+    public int searchInsert(int[] nums, int target) {
+        int low=0;
+        int high=nums.length-1;
+        int ans=nums.length;
+        while(low<=high) {
+            int mid=(low+high)/2;
+            if(nums[mid]>=target) {
+                ans=mid;
+                high=mid-1;
+            }
+            else {
+                low=mid+1;
+            }
+        }
+        return ans;
+    }
+}
+
+The intuition behind this code is to find the correct index where the target should be placed in a sorted array while maintaining the sorted order. We use binary 
+search to find the first element that is greater than or equal to the target. If nums[mid] >= target, it means the current element could be the correct position for
+the target, so we store its index in ans and move towards the left half using high = mid - 1 to check whether an earlier valid position exists. If nums[mid] < target,
+the current element is too small, and since the array is sorted, all elements to its left are also too small, so we move to the right half using low = mid + 1.
+We repeat this process until the search space becomes empty. Finally, ans gives the correct insertion position. If the target is greater than all elements, 
+nums.length is returned because the target should be inserted at the end.
+
+Remember: Search Insert Position is nothing but Lower Bound — find the first index where nums[index] >= target.
