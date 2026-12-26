@@ -1,0 +1,24 @@
+class Solution {
+    int maxLength(int arr[]) {
+        HashMap<Integer,Integer> map=new HashMap<>();
+               int maxLen=0;
+               int sum=0;
+               for(int i=0;i<arr.length;i++) {
+                   sum+=arr[i];
+                   if(sum==0) {
+                       maxLen=Math.max(maxLen,i+1);
+                   }
+                   int rem=sum-0;
+                   if(map.containsKey(rem)) {
+                       int len=i-map.get(rem);
+                       maxLen=Math.max(len,maxLen);
+                   }
+                   if(!map.containsKey(sum)) {
+                   map.put(sum,i);
+                   }
+               }
+               return maxLen;
+    }
+}
+
+The main idea is to calculate the prefix sum while traversing the array and use a HashMap to remember the prefix sums and the indices where they first occurred. At every index, I add the current element to sum to maintain the running prefix sum. If the current sum becomes 0, it means the subarray from index 0 to the current index has a sum of zero, so I update maxLen using i+1. Next, I check whether the same prefix sum has already appeared in the HashMap. If it has appeared before, it means the sum of the elements between the previous occurrence and the current index is zero, because subtracting two equal prefix sums gives zero. I calculate the length of that subarray using i-map.get(sum) and update maxLen if I find a longer subarray. Finally, I store the current prefix sum and its index in the HashMap only if that sum has not appeared before. I preserve the earliest index because it gives the maximum possible subarray length when the same prefix sum occurs again. By repeating these steps for the entire array, I find the length of the longest subarray whose sum is zero in O(N) average time using O(N) extra space.
