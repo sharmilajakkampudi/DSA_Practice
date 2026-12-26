@@ -1,0 +1,29 @@
+Remember: Lower Bound uses nums[mid] >= x, whereas Upper Bound uses nums[mid] > x
+
+class Solution {
+    public int upperBound(int[] nums, int x) {
+        int low=0;
+        int high=nums.length-1;
+        int ans=nums.length;
+        while(low<=high) {
+            int mid=(low+high)/2;
+            if(nums[mid]>x) {
+                ans=mid;
+                high=mid-1;
+            }
+            else {
+                low=mid+1;
+            }
+        }
+        return ans;
+    }
+}
+
+
+}
+The intuition behind this code is to find the first element in a sorted array that is strictly greater than the target x using binary search. We start by checking the
+middle element. If nums[mid] is greater than x, we have found a possible answer, so we store its index in ans. However, there might be another element greater than 
+x before this index, so we move towards the left half by updating high = mid - 1 to find the first valid index. If nums[mid] is less than or equal to x, it cannot be 
+our answer, and since the array is sorted, all elements to its left will also be less than or equal to x. So, we eliminate the left half and move right by updating 
+low = mid + 1. We repeat this process until the search space becomes empty. Finally, ans contains the first index whose element is greater than x. If no such element 
+exists, we return nums.length.
