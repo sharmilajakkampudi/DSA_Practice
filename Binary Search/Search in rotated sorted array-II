@@ -1,0 +1,50 @@
+This contains duplicate elemnents in the array
+
+class Solution {
+    public boolean searchInARotatedSortedArrayII(int[] nums, int k) {
+        int low=0;
+        int high=nums.length-1;
+        while(low<=high) {
+            int mid=(low+high)/2;
+            if(nums[mid]==k) {
+                return true;
+            }
+            if(nums[low]==nums[mid] && nums[mid]==nums[high]) {
+                low=low+1;
+                high=high-1;
+                continue;
+            }
+            if(nums[low]<=nums[mid]) {
+                if(nums[low]<=k && k<=nums[mid]) {
+                    high=mid-1;
+                }
+                else {
+                    low=mid+1;
+                }
+            }
+            else {
+                if(nums[mid]<=k && k<=nums[high]) {
+                    low=mid+1;
+                }
+                else {
+                    high=mid-1;
+                }
+            }
+        }
+        return false; 
+    }
+}
+
+
+The intuition behind this approach is to use Modified Binary Search to search for a target in a rotated sorted array that contains duplicates. Unlike the previous
+problem, where all elements were distinct, here the array may contain repeated elements, which makes it difficult to identify which half is sorted. First, we 
+calculate the middle index and check whether nums[mid] == k. If it is equal, we have found the target, so we immediately return true. Otherwise, we check whether 
+nums[low] == nums[mid] && nums[mid] == nums[high]. This condition means that the elements at the low, mid and high positions are all equal. In this situation, 
+we cannot clearly identify whether the left half or right half is sorted because duplicate values hide the rotation point. Therefore, we safely eliminate the 
+elements at both ends by updating low = low + 1 and high = high - 1. We use continue to skip the remaining conditions and start the next iteration with the 
+reduced search space. If all three elements are not equal, we check whether the left half is sorted using nums[low] <= nums[mid]. If it is sorted, we check whether
+the target lies between nums[low] and nums[mid] using nums[low] <= k && k <= nums[mid]. If the target belongs to this range, we eliminate the right half by
+updating high = mid - 1; otherwise, we eliminate the left half by updating low = mid + 1. If the left half is not sorted, we know that the right half must be 
+sorted. So, we check whether the target lies between nums[mid] and nums[high] using nums[mid] <= k && k <= nums[high]. If the target belongs to this range, 
+we eliminate the left half by updating low = mid + 1; otherwise, we eliminate the right half by updating high = mid - 1. We repeat this process until we find the 
+target and return true. If the search space becomes empty (low > high), it means the target is not present, so we return false.
