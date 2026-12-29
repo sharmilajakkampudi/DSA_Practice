@@ -1,0 +1,61 @@
+This question only conatin unique elements
+Brute force is linear search
+
+class Solution {
+    public int search(int[] nums, int k) {
+        for(int i=0;i<nums.length;i++) {
+            if(nums[i]==k) {
+                return i;
+            }
+        }
+        return -1;
+    }
+}
+
+The intuition behind this approach is to traverse the rotated sorted array from left to right and check each element one by one to find the target. Even though the 
+array was originally sorted and then rotated, we don't need to worry about its sorted or rotated portions because linear search doesn't depend on the order of 
+elements. We simply compare every element with the target `k`. If we find a match, we immediately return its index. If the loop completes without finding the target,
+we return `-1`, indicating that the target is not present in the array.
+
+Binary Optimal:
+
+class Solution {
+    public int search(int[] nums, int k) {
+        int low=0;
+        int high=nums.length-1;
+        while(low<=high) {
+            int mid=(low+high)/2;
+            if(nums[mid]==k) {
+                return mid;
+            }
+            if(nums[low]<=nums[mid]) {
+                if(nums[low]<=k&& k<=nums[mid]) {
+                    high=mid-1;
+                }
+                else {
+                    low=mid+1;
+                }
+            }
+            else {
+                if(nums[mid]<=k && k<=nums[high]) {
+                    low=mid+1;
+                }
+                else {
+                    high=mid-1;
+                }
+            }
+        }
+        return -1;
+    }
+}
+
+The intuition behind this approach is to use Modified Binary Search to search for a target in a rotated sorted array. Since the array is originally sorted but has 
+been rotated, the entire array is not sorted, so we cannot directly apply normal binary search. However, at every iteration, at least one half of the array will 
+always be sorted. First, we calculate the middle index and check whether nums[mid] == k. If it is equal, we have found the target, so we immediately return mid. 
+Otherwise, we check whether the left half is sorted using nums[low] <= nums[mid]. If this condition is true, it means the elements between low and mid are in
+ascending order. Now, we check whether the target lies within this sorted range using nums[low] <= k && k <= nums[mid]. If the target lies within this range,
+we eliminate the right half by updating high = mid - 1, because the target must be somewhere in the left half. Otherwise, we eliminate the left half by updating
+low = mid + 1 and continue searching in the right half. If the left half is not sorted, we know that the right half must be sorted. So, we check whether the 
+target lies within the right sorted range using nums[mid] <= k && k <= nums[high]. If the target lies in this range, we eliminate the left half by updating low = 
+mid + 1. Otherwise, we eliminate the right half by updating high = mid - 1. We repeat this process until the target is found or low becomes greater than high, 
+which means the target is not present in the array, so we return -1.
