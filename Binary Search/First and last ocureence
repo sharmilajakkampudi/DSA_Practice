@@ -1,0 +1,134 @@
+Brute force is linear approach
+class Solution {
+    public int[] searchRange(int[] nums, int target) {
+        int first=-1;
+        int last=-1;
+        for(int i=0;i<nums.length;i++) {
+            if(nums[i]==target) {
+                if(first==-1) {
+                    first=i;
+                }
+                last=i;
+            }
+        }
+        return new int[]{first,last};
+    }
+}
+
+
+The intuition behind this approach is to traverse the entire array from left to right and find the first and last occurrences of the target. Initially, we take
+first = -1 and last = -1 because we haven't found the target yet. Whenever we encounter an element equal to the target, we first check whether first is still -1. 
+If it is, we store the current index in first because this is the first occurrence of the target. After that, we update last = i every time we find the target, so
+that it always stores the latest occurrence. Once the loop finishes, first contains the starting index and last contains the ending index. If the target is not 
+present, both remain -1.
+
+Better with Lower and upper bound approach 
+
+class Solution {
+     public int lowerBound(int[] nums, int x) {
+        int low=0;
+        int high=nums.length-1;
+        int ans=nums.length;
+        while(low<=high) {
+            int mid=(low+high)/2;
+            if(nums[mid]>=x) {
+                ans=mid;
+                high=mid-1;
+            }
+            else {
+                low=mid+1;
+            }
+        }
+        return ans;
+     }
+     public int upperBound(int[] nums, int x) {
+        int low=0;
+        int high=nums.length-1;
+        int ans=nums.length;
+        while(low<=high) {
+            int mid=(low+high)/2;
+            if(nums[mid]>x) {
+                ans=mid;
+                high=mid-1;
+            }
+            else {
+                low=mid+1;
+            }
+        }
+        return ans;
+    }
+    public int[] searchRange(int[] nums, int target) {
+        int first=lowerBound(nums,target);
+        int last=upperBound(nums,target);
+        if(first==nums.length || nums[first]!=target) {
+            return new int[]{-1,-1};
+        }
+        return new int[]{first,last-1};
+    }
+}
+
+The intuition behind this approach is to use **Binary Search with Lower Bound and Upper Bound** to find the first and last occurrences of the target in a sorted 
+array. First, we calculate the lower bound, which finds the first index where the element is greater than or equal to the target. This gives us the first occurrence
+of the target if it exists. Next, we calculate the upper bound, which finds the first index where the element is strictly greater than the target. Since the upper 
+bound points to the position just after the last occurrence, we subtract 1 (`last - 1`) to get the actual last occurrence. Before returning the result, we check 
+whether `first == nums.length` or `nums[first] != target`, because the lower bound might return the array length if no suitable element exists, or it might point
+to an element greater than the target when the target is absent. In either case, we return `[-1, -1]`. Otherwise, we return `[first, last - 1]`.
+
+Binary Search Approach
+
+class Solution {
+    public int first(int[] nums,int target) {
+        int low=0;
+        int high=nums.length-1;
+        int ans=-1;
+        while(low<=high) {
+            int mid=(low+high)/2;
+            if(nums[mid]==target) {
+                ans=mid;
+                high=mid-1;
+            }
+            else if(nums[mid]<target) {
+                low=mid+1;
+            }
+            else {
+                high=mid-1;
+            }
+        }
+        return ans;
+    }
+    public int last(int[] nums,int target) {
+        int low=0;
+        int high=nums.length-1;
+        int ans=-1;
+        while(low<=high) {
+            int mid=(low+high)/2;
+            if(nums[mid]==target) {
+                ans=mid;
+                low=mid+1;
+            }
+            else if(nums[mid]<target) {
+                low=mid+1;
+            }
+            else {
+                high=mid-1;
+            }
+        }
+        return ans;
+    }
+    public int[] searchRange(int[] nums, int target) {
+        int first=first(nums,target);
+        int last=last(nums,target);
+        return new int[]{first,last};
+}
+}
+
+
+The intuition behind this approach is to use Binary Search twice to find the first and last occurrences of the target in a sorted array. In the first() method, 
+whenever we find the target at mid, we store that index in ans and move towards the left half by updating high = mid - 1, because there might be another occurrence
+of the target before the current position. We continue this process until we cannot search further, so that ans finally stores the first occurrence. Similarly, 
+in the last() method, whenever we find the target, we store its index in ans and move towards the right half by updating low = mid + 1, because there might be 
+another occurrence after the current position. We continue searching until we find the last occurrence. If the target is not present, ans remains -1 in both
+methods. Finally, in searchRange(), we call both methods and return their results as an array containing the first and last positions.
+
+Remember: In the first occurrence search, whenever the target is found, move left to check for an earlier occurrence. In the last occurrence search, whenever the 
+target is found, move right to check for a later occurrence.
