@@ -1,0 +1,38 @@
+Brute force:
+class Solution {
+    public void reverseString(List<Character> s) {
+        ArrayList<Character> list=new ArrayList<>();
+        for(int i=s.size()-1;i>=0;i--) {
+            list.add(s.get(i));
+        }
+        System.out.println(list);
+    }
+}
+The main idea is to traverse the original list from the last index to the first index and store each character in a new ArrayList. We create an empty list called 
+list to store the reversed characters. Then, we start the for loop from s.size()-1 and move backwards until we reach index 0. At every iteration, we get the 
+character at the current index using s.get(i) and add it to the new list. Since we are traversing the original list backwards, the new list automatically stores
+the characters in reverse order. Finally, we print the reversed list.
+
+
+Optimal approach:
+
+class Solution {
+    public void reverseString(List<Character> s) {
+        ArrayList<Character> list=new ArrayList<>();
+        int left=0;
+        int right=s.size()-1;
+        while(left<=right) {
+            char temp=s.get(left);
+            s.set(left,s.get(right));
+            s.set(right,temp);
+            left++;
+            right--;
+        }
+    }
+}
+
+The main idea is to reverse the original list by swapping elements from opposite ends using two pointers, instead of creating an extra list. We initialize left = 0
+to point to the first element and right = s.size()-1 to point to the last element. Then, we use a while loop to swap the elements at these two positions. First, we
+store the left element in a temporary variable temp so that it doesn't get lost. Then, we place the right element at the left position using s.set(left, s.get(right))
+and place the stored element at the right position using s.set(right, temp). After swapping, we move left one step forward and right one step backward. We repeat this
+process until the pointers meet or cross each other. At that point, the entire original list is reversed.
