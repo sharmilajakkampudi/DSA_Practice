@@ -1,0 +1,34 @@
+class Solution {
+    public int findMin(int[] nums) {
+        int low=0;
+        int high=nums.length-1;
+        int ans=Integer.MAX_VALUE;
+        while(low<=high) {
+            int mid=(low+high)/2;
+            if(nums[low]<=nums[mid]) {
+                ans=Math.min(ans,nums[low]);
+                low=mid+1;
+            }
+            else {
+                ans=Math.min(ans,nums[mid]);
+                high=mid-1;
+            }
+        }
+        return ans;
+    }
+}
+
+
+The intuition behind this approach is to use Modified Binary Search to find the minimum element in a rotated sorted array. Since the array was originally sorted and 
+then rotated, at least one half of the array will always be sorted. We initially take ans = Integer.MAX_VALUE to store the minimum element found so far. First, we 
+calculate the middle index and check whether the left half is sorted using nums[low] <= nums[mid]. If this condition is true, it means the elements from low to mid are
+in ascending order. Since the left half is sorted, its smallest element will be at nums[low]. Therefore, we compare nums[low] with our current answer using Math.min
+(ans, nums[low]) and update the answer if we find a smaller value. After considering the minimum of this sorted half, we eliminate it by updating low = mid + 1 and
+move towards the right half because the minimum element might be present there. If the left half is not sorted, it means the right half is sorted and the rotation 
+point, which contains the minimum element, lies towards the left side. So, we consider nums[mid] as a possible minimum and update our answer using Math.min
+(ans, nums[mid]). Then, we eliminate the right half by updating high = mid - 1 and continue searching towards the left. We repeat this process until low becomes 
+greater than high. Throughout the iterations, ans keeps track of the smallest candidate found, and finally, we return it as the minimum element in the rotated sorted
+array.
+Revision intuition
+Whenever we identify a sorted half, its first element is the smallest element in that half. So, we compare that element with our current minimum answer and eliminate 
+the sorted half. We continue searching in the other half because the actual minimum might be there.
