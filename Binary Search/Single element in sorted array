@@ -1,0 +1,27 @@
+Brute force aprroach:
+class Solution {
+    public int singleNonDuplicate(int[] nums) {
+        if(nums.length==1) return nums[0];
+        for(int i=0;i<nums.length;i++) {
+            if(i==0) {
+             if(nums[i]!=nums[i+1]) return nums[i];  
+            }
+            else if(i==nums.length-1) {
+                if(nums[i]!=nums[i-1]) return nums[i];
+            }
+            else {
+                if(nums[i]!=nums[i-1] && nums[i]!=nums[i+1]) {
+                    return nums[i];
+                }
+            }
+        }
+        return -1;
+    }
+}
+
+The main idea is to traverse the array and find the element that is different from both its neighbours, because every other element appears exactly twice and only 
+one element appears once. First, we check whether the array contains only one element; if so, that element itself is the answer. Otherwise, we traverse the array
+using a for loop. If we are at the first index (i == 0), we only compare the current element with its next element because there is no previous element. If we are at
+the last index (i == nums.length-1), we only compare it with the previous element because there is no next element. For all the middle elements, we compare the
+current element with both its previous and next elements. If the current element is different from both neighbours, it means it has no duplicate, so we immediately
+return it. If we finish the loop without finding such an element, we return -1.
