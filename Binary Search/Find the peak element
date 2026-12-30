@@ -1,0 +1,62 @@
+Brute force:
+class Solution {
+    public int findPeakElement(int[] nums) {
+        int n = nums.length;
+
+        if(n == 1) return 0;
+
+        for(int i = 0; i < n; i++) {
+            if(i == 0 && nums[i] > nums[i+1]) {
+                return i;
+            }
+            else if(i == n-1 && nums[i] > nums[i-1]) {
+                return i;
+            }
+            else if(i > 0 && i < n-1 &&
+                    nums[i] > nums[i-1] && nums[i] > nums[i+1]) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+}
+The main idea is to traverse the array and check whether each element is greater than its neighbours. A peak element is an element that is strictly greater than the 
+element on its left and right. Since the first element doesn't have a left neighbour, we only compare it with the next element. Similarly, the last element doesn't 
+have a right neighbour, so we only compare it with the previous element. For all middle elements, we compare the current element with both its neighbours. If the 
+current element is greater than both neighbours, we return its index because we have found a peak. If no peak is found during traversal, we return -1.
+
+Optimal approach:
+
+class Solution {
+    public int findPeakElement(int[] nums) {
+        int n=nums.length;
+        if(n==1) return 0;
+        if(nums[0]>nums[1]) return 0;
+        if(nums[n-1]>nums[n-2]) return n-1;
+        int low=1;
+        int high=n-2;
+        while(low<=high) {
+            int mid=(low+high)/2;
+            if(nums[mid]>nums[mid-1] && nums[mid]>nums[mid+1]) {
+                return mid;
+            }
+            else if(nums[mid]<nums[mid+1]) {
+                low=mid+1;
+            }
+            else {
+                high=mid-1;
+            }
+        }
+        return -1;
+    }
+}
+
+The main idea is to use Binary Search to find any one peak element in the array. A peak element is an element that is strictly greater than both its neighbours.
+First, we handle the boundary cases: if the array contains only one element, that element itself is a peak, so we return index 0. Next, we check the first and last
+elements because they have only one neighbour. If either is greater than its neighbour, we return its index. After handling the boundaries, we search only between
+indices 1 and n-2, because we have already checked the first and last elements. Inside the binary search, we calculate mid and check whether it is greater than 
+both its previous and next elements. If it is, we have found a peak, so we return mid. Otherwise, if nums[mid] < nums[mid+1], it means we are on an increasing 
+slope, so a peak is guaranteed to exist on the right side; therefore, we move low = mid + 1. If nums[mid] is greater than nums[mid+1], we are on a decreasing 
+slope, so a peak must exist at mid or somewhere on the left; therefore, we move high = mid - 1. We continue eliminating half of the search space until we find a
+peak.
