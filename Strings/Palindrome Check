@@ -1,0 +1,21 @@
+Optimal approach:
+class Solution {   
+    public boolean palindromeCheck(String s) {
+        int left=0;
+        int right=s.length()-1;
+        while(left<right) {
+            if(s.charAt(left)!=s.charAt(right)) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+}
+
+The main idea is to use the Two Pointer Approach to check whether the string reads the same forwards and backwards. We initialize two pointers, left at the 
+beginning of the string and right at the end of the string. Then, we use a while loop and compare the characters at both positions using s.charAt(left) and
+s.charAt(right). If the characters are different, it means the string is not a palindrome, so we immediately return false. If they are equal, we move left one step 
+forward and right one step backward to compare the next pair of characters. We continue this process until the pointers meet or cross each other.
+If all the corresponding characters match without finding any mismatch, we return true because the string is a palindrome.
