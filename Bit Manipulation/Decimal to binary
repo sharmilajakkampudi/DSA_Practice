@@ -1,0 +1,28 @@
+import java.util.*;
+class Main {
+    public static List<Integer> binary(int num) {
+        ArrayList<Integer> list=new ArrayList<>();
+        while(num!=1) {
+            if(num%2==1) list.add(1);
+            else {
+                list.add(0);
+            }
+            num=num/2;
+        }
+        list.add(num);
+        Collections.reverse(list); 
+        return list;
+    }
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int num=sc.nextInt();
+        List<Integer> ans=binary(num);
+        System.out.println(ans);
+    }
+}
+
+The intuition behind your code is to convert a decimal number into its binary representation using the repeated division by 2 method. You first create an ArrayList 
+to store the binary digits. Inside the while loop, you repeatedly find the remainder when num is divided by 2. If the remainder is 1, you add 1 to the list; otherwise,
+you add 0. After finding the remainder, you divide num by 2 to move to the next step. You continue this process until num becomes 1. Once the loop stops, you add the
+remaining 1 to the list because it is the last binary digit. Since the remainders are collected from right to left, you reverse the list using Collections.reverse()
+to get the correct binary representation. Finally, you return the list.
