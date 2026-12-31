@@ -1,0 +1,26 @@
+import java.util.*;
+class Main {
+    public static int decimal(String num) {
+        int x=0;
+        int pow=0;
+        for(int i=num.length()-1;i>=0;i--) {
+            if(num.charAt(i)=='1') {
+                x+=Math.pow(2,pow);
+            }
+            pow+=1;
+        }
+        return x;
+    }
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String num=sc.nextLine();
+        int result=decimal(num);
+        System.out.println(result);
+    }
+}
+
+The intuition behind your code is to convert a binary number represented as a String into its decimal equivalent by traversing the string from right to left. 
+You initialize x = 0 to store the decimal result and pow = 0 to keep track of the power of 2. You start from the last character because the rightmost binary digit
+represents \(2^0\). If the current character is '1', you add \(2^{pow}\) to x, because only positions containing 1 contribute to the decimal value. If the character
+is '0', you don't add anything. After processing each character, you increment pow to move to the next power of 2. Once the entire string is traversed, you return x
+, which contains the decimal representation.
