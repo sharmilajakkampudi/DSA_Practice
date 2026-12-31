@@ -1,0 +1,71 @@
+Brute force:
+Linear search
+class Solution {
+    public int floorSqrt(int n) {
+        int ans=0;
+        for(int i=1;i<=n;i++) {
+            if((long)i*i<=n) {
+                ans=i;
+            }
+            else {
+                break;
+            }
+        }
+        return ans;
+    }
+}
+
+The intuition behind your code is to check every integer starting from 1 up to n and find the largest integer whose square is less than or equal to n. You 
+initialize ans = 0 so that it also handles the case when n = 0. Inside the loop, you calculate the square of i and compare it with n. If (long)i * i <= n, it 
+means i is a possible answer, so you update ans = i. If the square becomes greater than n, you use break because all the numbers after i will have even larger 
+squares, so there is no need to continue checking. Finally, you return ans, which gives the floor value of the square root of n.
+
+Example: n = 28
+- 1² = 1 → ans = 1
+- 2² = 4 → ans = 2
+- 3² = 9 → ans = 3
+- 4² = 16 → ans = 4
+- 5² = 25 → ans = 5
+- 6² = 36 → greater than 28, so break.
+Answer = 5
+
+Complexity:
+- Time: O(√n)
+- Space: O(1)
+
+
+Optimal :Binary Search
+
+class Solution {
+    public int floorSqrt(int n) {
+        int low=1;
+        int high=n;
+        int ans=0;
+        while(low<=high) {
+            int mid=low+(high-low)/2;
+            if((long)mid*mid>n) {
+                high=mid-1;
+            }
+            else {
+                ans=mid;
+                low=mid+1;
+            }
+        }
+        return ans;
+    }
+}
+
+The intuition behind your code is to use Binary Search to find the largest integer whose square is less than or equal to n. You initialize low = 1 and high = n because the square root of a positive number lies within this range, and ans = 0 to store the best possible answer. In every iteration, you calculate the middle value using low + (high-low)/2 to avoid integer overflow. Then you check whether the square of mid is greater than n. If it is greater, mid is too large, so you eliminate the right half by updating high = mid-1. Otherwise, mid is a possible answer, so you store it in ans and search for a potentially larger valid answer in the right half by updating low = mid+1. You continue this process until low becomes greater than high. Finally, you return ans, which contains the floor square root of n.
+Dry run: n = 28
+low	high	mid	mid²	Action
+1	28	14	196	Too large, move left
+1	13	7	49	Too large, move left
+1	6	3	9	Valid, ans = 3
+4	6	5	25	Valid, ans = 5
+6	6	6	36	Too large, move left
+Now low = 6 and high = 5, so the loop stops.
+
+Answer = 5
+Complexity
+- Time: O(log n) – binary search eliminates half the search space in each iteration.
+- Space: O(1) – only a few variables are used.
