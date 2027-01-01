@@ -1,0 +1,28 @@
+Brute force:
+int temp=a;
+a=b;
+b=temp;
+extra variable is used to store prev varibale and swap is done
+
+Optimal Approach:
+if swap without any 3 variable use bit manipulation
+
+class Solution {
+    public int[] swap(int a, int b) {
+        a=a^b;
+        b=a^b;
+        a=a^b;
+        return new int[]{a,b};
+    }
+}
+
+We use the XOR (^) operator, which has an important property: XORing a number with itself gives 0, and XORing a number with 0 gives the same number.
+
+First, we perform a = a ^ b, which stores the XOR result of both numbers in a. Next, b = a ^ b gives us the original value of a, because (a ^ b) ^ b becomes a. 
+Finally, a = a ^ b gives us the original value of b, because (a ^ b) ^ a becomes b. Thus, both values are swapped without using an extra variable.
+
+Dry run:
+a=a^b
+b=a^b which is a^b^b answer is a bcz b^b is 0 and a^0 is a
+a=a^b which is a^b^a bcz b value is a and a^a is 0 and b^0 is b 
+now a contains b and b contains a the values are swapped
