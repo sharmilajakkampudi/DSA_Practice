@@ -1,0 +1,15 @@
+if num is even return true or false
+bit wise operatir operator:
+
+class Solution {
+    static boolean isEven(int n) {
+        if((n & 1)==0) {
+            return true;
+        }
+        return false;
+    }
+}
+
+
+The idea is to check the rightmost bit of the binary representation of a number. We use n & 1 because ANDing a number with 1 checks whether its rightmost bit is set 
+or not. If the rightmost bit is 0, the number is even, so (n & 1) == 0 returns true. If the rightmost bit is 1, the number is odd, so the condition becomes false.
