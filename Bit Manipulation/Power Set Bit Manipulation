@@ -1,0 +1,21 @@
+class Solution {
+    public List<List<Integer>> powerSet(int[] nums) {
+        List<List<Integer>> ans=new ArrayList<>();
+        for(int num=0;num<Math.pow(2,nums.length);num++) {
+            List<Integer> list=new ArrayList<>();
+            for(int i=0;i<nums.length;i++) {
+                if((num & (1<<i))!=0) {
+                    list.add(nums[i]);
+                }
+            }
+            ans.add(list);
+        }
+        return ans;
+    }
+}
+
+The idea is to generate all possible subsets of an array using bit manipulation. Since every element has two choices, either include it or exclude it, an array of n 
+elements can have 2^n possible subsets. We generate numbers from 0 to 2^n - 1, where each number represents one subset in binary. We then check every bit using 
+(num & (1 << i)) != 0. Here, 1 << i creates a mask to check the ith bit. If the AND result is not zero, it means that bit is set (1), so we include the corresponding 
+array element in the current subset. If the bit is 0, we skip that element. After checking all the elements, we add the generated subset to the answer list. 
+By repeating this process for every binary combination, we generate all possible subsets, including the empty subset and the original array itself.
