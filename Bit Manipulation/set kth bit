@@ -1,0 +1,53 @@
+Brute force:
+class Solution {
+    static int setKthBit(int n, int k) {
+        StringBuilder sb = new StringBuilder();
+
+        if(n == 0) sb.append('0');
+
+        while(n > 0) {
+            if(n % 2 == 1) {
+                sb.append('1');
+            }
+            else {
+                sb.append('0');
+            }
+            n = n / 2;
+        }
+
+        while(sb.length() <= k) {
+            sb.append('0');
+        }
+
+        sb.reverse();
+
+        sb.setCharAt(sb.length()-1-k, '1');
+
+        int result = 0;
+
+        for(int i = 0; i < sb.length(); i++) {
+            result = result * 2 + (sb.charAt(i)-'0');
+        }
+
+        return result;
+    }
+}
+
+The idea is to first convert the given decimal number into its binary representation using repeated division by 2 and storing the remainders. Since the remainders 
+are obtained from right to left, we reverse the StringBuilder to get the correct binary representation. Next, we ensure that the binary representation has enough 
+positions to access the kth bit. We then use setCharAt() to change the kth bit to 1, regardless of whether it was previously 0 or 1. Finally, we convert the updated
+binary string back into its decimal value by multiplying the previous result by 2 and adding the current bit.
+
+Optimal Approach:
+
+class Solution {
+    static int setKthBit(int n, int k) {
+        n= (n | (1<<k));
+        return n;
+    }
+}
+
+The idea of this approach is to set the kth bit of the given number to 1 without changing any of the other bits. To do this, we use the left shift operator (1 << k)
+to create a number in which only the kth bit is set to 1 and all the remaining bits are 0. Then, we perform the bitwise OR (|) operation between the original 
+number and this newly created number. Since OR returns 1 whenever at least one of the corresponding bits is 1, the kth bit will become 1 regardless of whether it
+was previously 0 or 1. All the other bits remain unchanged because we are ORing them with 0. Finally, we return the updated number.
