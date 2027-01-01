@@ -1,0 +1,68 @@
+Brute :
+
+class Solution {
+    public int findXOR(int l, int r) {
+        int xor=0;
+        for(int i=l;i<=r;i++) {
+            xor=xor^i;
+        }
+        return xor;
+    }
+}
+
+We initialize xor = 0 because XOR with zero doesn't change a number. Then we run a loop from l to r, taking the XOR of each number with the current xor value. We keep
+updating xor until we reach r. Finally, we return the result, which represents the XOR of all numbers in the given range.
+
+Better approach:
+
+class Solution {
+    public static int find(int v) {
+        int xor=0;
+        for(int i=1;i<=v;i++) {
+            xor=xor^i;
+        }
+        return xor;
+    }
+    public int findXOR(int l, int r) {
+        return find(l-1)^find(r);
+    }
+}
+
+The intuition behind this code is to find the XOR of all numbers from l to r using the prefix XOR technique. First, the find(v) method calculates the XOR of all 
+numbers from 1 to v by iterating from 1 to v and XORing each number with the previous result. In findXOR(), we calculate find(l-1), which gives the XOR from 1 to l-1
+, and find(r), which gives the XOR from 1 to r. When we XOR these two results, all the common numbers from 1 to l-1 cancel out because a ^ a = 0. Therefore, only the
+numbers from l to r remain, giving us the required range XOR.
+
+Note: Your logic is correct, but the find() loop takes O(v) time, so it can cause TLE for large inputs.
+
+
+Optimal approiach:
+
+
+class Solution {
+    public static int find(int n) {
+        if(n % 4 == 0) 
+        {
+            return n;
+        }
+        else if(n % 4 == 1) {
+            return 1;
+        }
+        else if(n % 4 == 2) {
+            return n + 1;
+        }
+        else {
+            return 0;
+        }
+    }
+
+    public int findXOR(int l, int r) {
+        return find(l - 1) ^ find(r);
+    }
+}
+
+The intuition behind this code is to calculate the XOR from `1` to `n` using a repeating pattern instead of using a loop. When we calculate consecutive XOR values, 
+we get the pattern **1, 3, 0, n**, based on the remainder when `n` is divided by 4. For example, when `n = 1`, the result is 1; when `n = 2`, it is 3; when `n = 3`,
+it is 0; and when `n = 4`, it is 4. This pattern repeats for every group of four numbers. Therefore, we use `n % 4` to identify the result: if the remainder is 0, 
+return `n`; if it is 1, return `1`; if it is 2, return `n + 1`; otherwise, return `0`. In `findXOR()`, we calculate `find(l-1) ^ find(r)` so that the common numbers
+cancel out because `a ^ a = 0`, leaving only the XOR of numbers from `l` to `r`.
