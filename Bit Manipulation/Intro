@@ -1,0 +1,354 @@
+Introduction to Bit Manipulation – Complete Notes
+Bit manipulation is an important topic in DSA. Before solving bit manipulation problems, you should understand how numbers are stored inside a computer and how operations work at the binary level.
+
+Let's cover each topic step by step with examples in simple language.
+1. Introduction to Bit Manipulation
+Bit manipulation is the process of performing operations directly on the binary representation of numbers.
+
+A computer stores data in the form of binary digits:
+- 0 – OFF
+- 1 – ON
+Each binary digit is called a bit.
+
+For example:
+
+Decimal number: 5
+
+Binary representation: 101
+
+Here, the number 5 is represented using three bits.
+
+Why do we use bit manipulation?
+- It can make certain operations faster.
+- It helps in optimizing memory usage.
+- It is useful in competitive programming and DSA.
+- It is used in low-level programming and computer architecture.
+2. Number Conversion
+Computers work with binary numbers, but humans generally use decimal numbers.
+
+Therefore, understanding number conversion is important.
+
+There are different number systems:
+Number system	Base	Digits
+Binary	2	0, 1
+Decimal	10	0–9
+Octal	8	0–7
+Hexadecimal	16	0–9, A–F
+A. Decimal to Binary
+To convert a decimal number into binary:
+1. Divide the number by 2.
+2. Note down the remainder.
+3. Continue dividing the quotient by 2 until it becomes 0.
+4. Read the remainders from bottom to top.
+Example: Convert 13 into binary.
+Division	Quotient	Remainder
+13 / 2	6	1
+6 / 2	3	0
+3 / 2	1	1
+1 / 2	0	1
+Reading from bottom to top:
+
+1101
+
+Therefore, \(13_{10}=1101_2\).
+B. Binary to Decimal
+Multiply each binary digit by its corresponding power of 2, starting from the right with power 0.
+
+Example: Convert 1101 into decimal.
+\[
+=1(2^3)+1(2^2)+0(2^1)+1(2^0)
+\]
+
+\[
+=8+4+0+1=13
+\]
+
+Therefore, 1101 = 13.
+3. Computer Data Storage
+A computer stores all types of data using binary digits (0 and 1).
+
+The basic units of data storage are:
+Unit	Equivalent
+1 Bit	0 or 1
+1 Nibble	4 Bits
+1 Byte	8 Bits
+1 KB	1024 Bytes (traditional convention)
+1 MB	1024 KB
+1 GB	1024 MB
+1 TB	1024 GB
+How are numbers stored?
+Consider the decimal number 5.
+
+Its binary representation is:
+
+00000101
+
+If we use 8 bits, the number is stored using 8 binary positions.
+
+Each position represents a power of 2.
+8-bit binary representation
+0
+
+7
+
+0
+
+6
+
+0
+
+5
+
+0
+
+4
+
+0
+
+3
+
+1
+
+2
+
+0
+
+1
+
+1
+
+0
+
+
+Bit positions (7 to 0)
+
+\(00000101=4+1=5\)
+
+Important point
+In Java:
+- byte = 8 bits
+- short = 16 bits
+- int = 32 bits
+- long = 64 bits
+These data types determine how much memory is allocated for storing an integer value.
+4. Ones' Complement and Twos' Complement
+These are methods used to represent negative numbers in binary.
+A. Ones' Complement
+Ones' complement is obtained by flipping every bit.
+- Change 0 to 1.
+- Change 1 to 0.
+Example:
+
+Original binary:
+
+00000101
+
+Ones' complement:
+
+11111010
+
+Every bit is inverted.
+B. Twos' Complement
+Twos' complement is obtained by:
+1. Finding the ones' complement.
+2. Adding 1 to the result.
+Example: Find the twos' complement of 5 using 8 bits.
+
+Step 1: Convert 5 into binary.
+
+00000101
+
+Step 2: Find ones' complement.
+
+11111010
+
+Step 3: Add 1.
+  11111010
++ 00000001
+-----------
+  11111011
+
+
+Therefore, 11111011 represents -5 in 8-bit twos' complement.
+Remember the difference
+Ones' complement	Twos' complement
+Flip all bits	Flip all bits and add 1
+One's complement of 5: 11111010	Two's complement of 5: 11111011
+5. Bitwise Operators
+Bitwise operators perform operations directly on individual bits of numbers.
+
+There are six important operators.
+A. AND (&)
+Returns 1 only when both bits are 1.
+A	B	A & B
+0	0	0
+0	1	0
+1	0	0
+1	1	1
+Example:
+5 = 0101
+3 = 0011
+
+5 & 3 = 0001
+
+
+Answer = 1.
+B. OR (|)
+Returns 1 if at least one bit is 1.
+A	B	A | B
+0	0	0
+0	1	1
+1	0	1
+1	1	1
+Example:
+5 = 0101
+3 = 0011
+
+5 | 3 = 0111
+
+
+Answer = 7.
+C. XOR (^)
+Returns 1 when both bits are different.
+A	B	A ^ B
+0	0	0
+0	1	1
+1	0	1
+1	1	0
+Example:
+5 = 0101
+3 = 0011
+
+5 ^ 3 = 0110
+
+
+Answer = 6.
+D. Left Shift (<<)
+Shifts the bits towards the left by the specified number of positions.
+
+Example:
+5 = 00000101
+
+5 << 1 = 00001010
+
+
+Answer = 10.
+
+For positive numbers, shifting left by one position is equivalent to multiplying by 2, provided there is no overflow.
+E. Right Shift (>>)
+Shifts the bits towards the right.
+
+Example:
+10 = 00001010
+
+10 >> 1 = 00000101
+
+
+Answer = 5.
+
+For positive numbers, shifting right by one position is equivalent to integer division by 2.
+F. Unsigned Right Shift (>>>)
+In Java, unsigned right shift moves bits towards the right and fills the leftmost positions with zeros.
+
+It is different from >>, which preserves the sign bit.
+6. Storing Negative Numbers
+Computers generally use the twos' complement representation to store signed integers.
+
+Let's understand this with an 8-bit example.
+
+Positive 5:
+00000101
+
+
+Negative 5:
+11111011
+
+
+The most significant bit (MSB), which is the leftmost bit, indicates the sign in twos' complement:
+- 0 indicates a non-negative number.
+- 1 indicates a negative number.
+For example:
+Binary	Decimal
+00000101	+5
+00000011	+3
+11111011	-5
+11111101	-3
+Why is twos' complement used?
+- It allows addition and subtraction using the same binary arithmetic hardware.
+- It has only one representation of zero.
+- It simplifies arithmetic operations.
+7. Integer Limits
+Integer limits depend on the number of bits allocated to store a value.
+
+For a signed integer with \(n\) bits:
+\[
+\text{Minimum}=-2^{n-1}
+\]
+
+\[
+\text{Maximum}=2^{n-1}-1
+\]
+
+The reason is that one bit is used for the sign representation, and the remaining bit patterns represent the range of values.
+Java integer limits
+Data type	Bits	Minimum	Maximum
+byte	8	-128	127
+short	16	-32,768	32,767
+int	32	-2³¹	2³¹ - 1
+long	64	-2⁶³	2⁶³ - 1
+For Java:
+System.out.println(Integer.MIN_VALUE);
+System.out.println(Integer.MAX_VALUE);
+
+
+Output:
+-2147483648
+2147483647
+
+Bitwise Not operation
+
+Remember these rules
+1. Flip every bit, including the MSB.
+2. Check the MSB to determine the sign.
+3. If MSB is 0, read the binary value directly.
+4. If MSB is 1, find the magnitude using two's complement (flip all bits and add 1), then attach the negative sign.
+
+Let's understand it.
+Example 1: ~5
+Step 1: Write 5 in 32-bit binary.
+00000000 00000000 00000000 00000101
+
+
+Step 2: Flip every bit.
+11111111 11111111 11111111 11111010
+
+
+Step 3: Check the MSB.
+
+The MSB is 1, so the result is negative.
+
+Step 4: Find its magnitude using two's complement.
+
+- Flip all bits:
+00000000 00000000 00000000 00000101
+
+
+- Add 1:
+00000000 00000000 00000000 00000110
+
+
+Magnitude = 6.
+
+Therefore, the answer is -6.
+Example 2: ~(-5)
+After flipping all 32 bits, the result is:
+00000000 00000000 00000000 00000100
+
+
+MSB = 0, so it is positive.
+
+Answer = 4.
+
+
+
+Important: Java int can store values only between -2,147,483,648 and 2,147,483,647.
