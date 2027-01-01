@@ -1,0 +1,7 @@
+Optimal:
+n=(n&n-1);
+return n;
+
+The expression n & (n - 1) removes the rightmost set bit (rightmost 1) from the binary representation of n. When we subtract 1 from n, the rightmost set bit becomes 0,
+and the bits after it become 1. Performing AND (&) between the original number and the reduced number clears that rightmost set bit while keeping all the other bits 
+unchanged. Finally, we return the updated number.
