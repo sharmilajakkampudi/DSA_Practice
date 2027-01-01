@@ -1,0 +1,39 @@
+Brute force:
+class Solution {
+    public int countSetBits(int n) {
+        int cnt=0;
+        while(n>0) {
+            if(n%2==1) {
+                cnt++;
+            }
+            n=n/2;
+        }
+        if(n==1) cnt++;
+        return cnt;
+    }
+}
+
+The idea is to count the number of 1s in the binary representation of a number. We use n % 2 to check the rightmost bit. If the remainder is 1, we increment cnt. 
+Then we divide n by 2 to remove the rightmost bit and continue checking the remaining bits. We use while(n > 1) because we want to stop when n becomes 1. After the 
+loop, we check if(n == 1) and increment the counter to include that final set bit.
+
+Bit wise operator approavh
+
+class Solution {
+    public int countSetBits(int n) {
+        int cnt=0;
+        while(n>1) {
+            if((n&1)==1) {
+                cnt++;
+            }
+            n=n>>1;
+        }
+        if(n==1) cnt++;
+        return cnt;
+    }
+}
+
+The idea is to count how many set bits (1s) are present in the binary representation of a number. We use (n & 1) == 1 to check whether the rightmost bit is set. 
+If it is 1, we increment cnt. Then, we use n >> 1 to shift the bits one position to the right, removing the rightmost bit so that we can check the next bit. We 
+repeat this process until n becomes 1. Since the loop stops when n reaches 1, we separately check if(n == 1) to count that final set bit. Finally, we return the 
+total count.
