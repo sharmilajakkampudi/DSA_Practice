@@ -1,0 +1,62 @@
+Brute force:
+class CheckBit {
+    static boolean checkKthBit(int n, int k) {
+        StringBuilder sb=new StringBuilder();
+        if(n==0) sb.append('0');
+        while(n!=1) {
+            if(n%2==1) {
+                sb.append('1');
+            }
+            else {
+                sb.append('0');
+            }
+            n=n/2;
+        }
+        sb.append(n);
+        sb.reverse();
+        if(k>=sb.length()) return false;
+        return sb.charAt(sb.length()-1-k)=='1';
+    }
+}
+
+The idea of this approach is to first convert the given decimal number into its binary representation because we need to check whether the kth bit is set (1) or not
+(0). To convert the number into binary, we repeatedly divide it by 2 and check the remainder using n % 2. If the remainder is 1, we append '1' to the StringBuilder;
+otherwise, we append '0'. We continue this process until the number becomes 1, and then append the remaining 1. Since division by 2 gives remainders from right to 
+left, we reverse the StringBuilder to get the correct binary representation. Now, we check whether k is within the available bit positions using k >= sb.length(); if 
+it is outside the binary representation, we return false. Otherwise, we access the kth bit using sb.charAt(sb.length()-1-k) because bit positions are counted from the
+right, starting at 0. If that character is '1', the bit is set, so we return true; otherwise, we return false.
+
+
+Optimal approach:
+
+we dont want to want to convert the number into binary so we can use left shift and right shift
+
+Left shift:
+
+class CheckBit {
+    static boolean checkKthBit(int n, int k) {
+        if((n & (1<<k))!=0) {
+            return true;
+        }
+        return false;
+    }
+}
+
+We use 1 << k to create a number in which only the kth bit is set to 1 and all other bits are 0. Then we perform the AND operation between the original number and 
+this newly created number. Since AND returns 1 only when both corresponding bits are 1, if the kth bit of the original number is set, the result will be non-zero; 
+otherwise, it will be zero. Therefore, we check whether the result is non-zero to determine whether the kth bit is set.
+
+Right shift:
+
+class CheckBit {
+    static boolean checkKthBit(int n, int k) {
+        if(((n>>k)& 1)!=0) {
+            return true;
+        }
+        return false;
+    }
+}
+
+The idea of this approach is to right-shift the given number by k positions so that the kth bit comes to the 0th (rightmost) position. After shifting, we perform 
+the AND operation with 1 (& 1) to check whether the rightmost bit is set or not. Since AND gives 1 only when both corresponding bits are 1, if the result is 1, it
+means the original kth bit was set, so we return true; otherwise, we return false.
