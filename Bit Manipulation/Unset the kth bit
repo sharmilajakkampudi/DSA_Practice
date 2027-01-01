@@ -1,0 +1,12 @@
+class Solution {
+    int replaceBit(int n, int k) {
+        n=(n & ~(1<<k));
+        return n;
+    }
+}
+
+The idea of this approach is to unset (change to 0) the kth bit of the given number without affecting any of the other bits. First, we use the left shift operator 
+(1 << k) to create a mask in which only the kth bit is set to 1 and all the remaining bits are 0. Then, we apply the bitwise NOT (~) operator to flip all the bits of 
+this mask, making the kth bit 0 and all the remaining bits 1. Finally, we perform the bitwise AND (&) operation between the original number and the inverted mask.
+Since AND produces 0 whenever either corresponding bit is 0, the kth bit becomes 0, while all the other bits remain unchanged. Therefore, we get the number with the 
+kth bit unset.
