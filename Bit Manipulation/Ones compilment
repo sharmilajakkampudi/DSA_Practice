@@ -1,0 +1,42 @@
+import java.util.*;
+class Main{
+    static String onesComplement(int n) {
+        if(n==0) {
+            return "1";
+        }
+        StringBuilder s=new StringBuilder();
+        while(n!=1) {
+            if(n%2==1) {
+                s.append('1');
+            }
+            else {
+                s.append('0');
+            }
+            n=n/2;
+        }
+        s.append(n);
+        s.reverse();
+        for(int i=0;i<s.length();i++) {
+            if(s.charAt(i)=='1') {
+                s.setCharAt(i, '0');
+            }
+            else {
+                s.setCharAt(i, '1');
+            }
+        }
+        return s.toString();
+    }
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        String res=onesComplement(n);
+        System.out.println(res);
+    }
+}
+
+The intuition behind your code is to first convert the given decimal number into its binary representation and then find its 1's complement by flipping every bit. 
+You first handle the edge case n == 0 by returning "1". For other positive numbers, you repeatedly divide the number by 2 and store the remainders in a StringBuilder
+. If the remainder is 1, you append '1'; otherwise, you append '0'. You continue this process until the number becomes 1, and then append the remaining 1. Since the
+remainders are collected from right to left, you reverse the StringBuilder to obtain the correct binary representation. Next, you traverse the binary string and 
+flip every bit using setCharAt(): if the current character is '1', you replace it with '0', otherwise you replace it with '1'. Finally, you return the resulting 
+string, which represents the 1's complement of the given number.
