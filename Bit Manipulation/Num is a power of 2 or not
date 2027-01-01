@@ -1,0 +1,14 @@
+Using Bitwise operator
+
+class Solution {
+    public boolean isPowerOfTwo(int n) {
+        if(n>0 && (n & (n-1))==0) {
+            return true;
+        }
+        return false;
+    }
+}
+
+A number is a power of 2 if its binary representation contains exactly one set bit (1). We use n & (n-1) because this operation removes the rightmost set bit from the
+binary representation. If the number has only one set bit, removing it makes the result 0. So, we check whether (n & (n-1)) == 0. We also check n > 0 because zero
+and negative numbers are not powers of 2. If both conditions are satisfied, we return true; otherwise, we return false.
