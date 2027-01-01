@@ -1,0 +1,9 @@
+class Solution {
+    public int setBit(int n) {
+        n=(n | (n+1));
+        return n;
+    }
+}
+
+The expression n | (n + 1) sets the rightmost unset bit (rightmost 0) of the binary representation to 1, while keeping the other bits unchanged. When we add 1 to n, 
+the rightmost unset bit becomes 1. Then, using OR (|) with the original number ensures that this bit becomes 1 in the result. Finally, we return the updated number.
