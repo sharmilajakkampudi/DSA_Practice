@@ -1,0 +1,19 @@
+class Solution {
+    public int minBitsFlip(int start, int goal) {
+        start=start^goal;
+        int cnt=0;
+        while(start>1) {
+            if((start & 1)==1) {
+                cnt++;
+            }
+            start=start>>1;
+        }
+        if(start==1) cnt++;
+        return cnt;
+    }
+}
+
+The idea is to find how many bit positions are different between start and goal. We first perform XOR (start ^ goal) because XOR gives 1 wherever the corresponding 
+bits are different and 0 wherever they are the same. Each 1 in the XOR result represents one bit that needs to be flipped to convert start into goal. Then, we count 
+the number of set bits by checking the rightmost bit using (start & 1) == 1. If it is 1, we increment cnt. We right-shift the number using start >> 1 to check the 
+next bit. Finally, we count the remaining bit if start == 1 and return the total number of flips.
